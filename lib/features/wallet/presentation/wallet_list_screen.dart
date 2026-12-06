@@ -17,7 +17,7 @@ class WalletListScreen extends ConsumerWidget {
   void _confirmDelete(BuildContext context, WidgetRef ref, Wallet wallet) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         title: Text(
           'Hapus Dompet?',
           style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
@@ -29,16 +29,29 @@ class WalletListScreen extends ConsumerWidget {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(dialogContext),
             child: Text(
               'Batal',
               style: GoogleFonts.outfit(color: Colors.grey.shade600),
             ),
           ),
           ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context);
-              ref.read(walletControllerProvider.notifier).deleteWallet(wallet.id);
+            onPressed: () async {
+              final success = await ref
+                  .read(walletControllerProvider.notifier)
+                  .deleteWallet(wallet.id);
+              if (dialogContext.mounted) {
+                Navigator.pop(dialogContext);
+              }
+              if (!success && context.mounted) {
+                final error = ref.read(walletControllerProvider).error;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Gagal: ${error ?? 'Terjadi kesalahan'}'),
+                    backgroundColor: AppColors.expense,
+                  ),
+                );
+              }
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.expense,
