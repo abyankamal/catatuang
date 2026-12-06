@@ -85,6 +85,9 @@ class RecurringTransactionRepository {
     if (!sourceWallet.isActive) {
       throw Exception('Tidak dapat menjadwalkan transaksi pada dompet yang dinonaktifkan.');
     }
+    if (sourceWallet.isGoal && type != 'TRANSFER') {
+      throw Exception('Dompet tabungan (Goal) hanya dapat diubah melalui alokasi/penarikan tabungan.');
+    }
 
     if (type == 'TRANSFER') {
       if (targetWalletSyncId == null || targetWalletSyncId.isEmpty) {

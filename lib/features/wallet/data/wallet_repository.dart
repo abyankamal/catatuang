@@ -3,6 +3,7 @@ import 'package:isar/isar.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/database/database_provider.dart';
+import '../../transaction/domain/recurring_transaction.dart';
 import '../domain/wallet.dart';
 
 final walletRepositoryProvider = Provider<WalletRepository>((ref) {
@@ -162,11 +163,31 @@ class WalletRepository {
     }
 
     // DILARANG keras menghapus data permanen agar history transaksi tidak rusak
+    final now = DateTime.now();
     wallet.isActive = false;
-    wallet.updatedAt = DateTime.now();
+    wallet.updatedAt = now;
 
     await _isar.writeTxn(() async {
       await _isar.wallets.put(wallet);
+
+      // Jeda otomatis seluruh jadwal transaksi berulang yang terikat pada dompet ini
+      final affectedRecurring = await _isar.recurringTransactions
+          .filter()
+          .isActiveEqualTo(true)
+          .and()
+          .group((q) => q
+              .walletSyncIdEqualTo(wallet.syncId)
+              .or()
+              .targetWalletSyncIdEqualTo(wallet.syncId))
+          .findAll();
+
+      if (affectedRecurring.isNotEmpty) {
+        for (final item in affectedRecurring) {
+          item.isActive = false;
+          item.updatedAt = now;
+        }
+        await _isar.recurringTransactions.putAll(affectedRecurring);
+      }
     });
   }
 }

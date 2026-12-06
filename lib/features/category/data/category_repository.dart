@@ -5,6 +5,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/database/database_provider.dart';
 import '../../budget/domain/budget.dart';
+import '../../transaction/domain/recurring_transaction.dart';
 import '../domain/category.dart';
 
 final categoryRepositoryProvider = Provider<CategoryRepository>((ref) {
@@ -57,6 +58,34 @@ class CategoryRepository {
 
     await _isar.writeTxn(() async {
       await _isar.categorys.put(category);
+
+      // Alihkan kategori pada jadwal transaksi berulang aktif ke kategori fallback (Uncategorized/Lainnya)
+      final affectedRecurring = await _isar.recurringTransactions
+          .filter()
+          .isActiveEqualTo(true)
+          .and()
+          .categorySyncIdEqualTo(category.syncId)
+          .findAll();
+
+      if (affectedRecurring.isNotEmpty) {
+        final fallbackCategory = await _isar.categorys
+            .filter()
+            .typeEqualTo(category.type)
+            .and()
+            .isActiveEqualTo(true)
+            .and()
+            .group((q) => q
+                .nameEqualTo('Uncategorized', caseSensitive: false)
+                .or()
+                .nameEqualTo('Lainnya', caseSensitive: false))
+            .findFirst();
+        final fallbackSyncId = fallbackCategory?.syncId;
+        for (final item in affectedRecurring) {
+          item.categorySyncId = fallbackSyncId;
+          item.updatedAt = DateTime.now();
+        }
+        await _isar.recurringTransactions.putAll(affectedRecurring);
+      }
     });
 
     return category;
@@ -206,6 +235,34 @@ class CategoryRepository {
 
     await _isar.writeTxn(() async {
       await _isar.categorys.put(category);
+
+      // Alihkan kategori pada jadwal transaksi berulang aktif ke kategori fallback (Uncategorized/Lainnya)
+      final affectedRecurring = await _isar.recurringTransactions
+          .filter()
+          .isActiveEqualTo(true)
+          .and()
+          .categorySyncIdEqualTo(category.syncId)
+          .findAll();
+
+      if (affectedRecurring.isNotEmpty) {
+        final fallbackCategory = await _isar.categorys
+            .filter()
+            .typeEqualTo(category.type)
+            .and()
+            .isActiveEqualTo(true)
+            .and()
+            .group((q) => q
+                .nameEqualTo('Uncategorized', caseSensitive: false)
+                .or()
+                .nameEqualTo('Lainnya', caseSensitive: false))
+            .findFirst();
+        final fallbackSyncId = fallbackCategory?.syncId;
+        for (final item in affectedRecurring) {
+          item.categorySyncId = fallbackSyncId;
+          item.updatedAt = DateTime.now();
+        }
+        await _isar.recurringTransactions.putAll(affectedRecurring);
+      }
     });
 
     return category;
@@ -246,6 +303,34 @@ class CategoryRepository {
 
     await _isar.writeTxn(() async {
       await _isar.categorys.put(category);
+
+      // Alihkan kategori pada jadwal transaksi berulang aktif ke kategori fallback (Uncategorized/Lainnya)
+      final affectedRecurring = await _isar.recurringTransactions
+          .filter()
+          .isActiveEqualTo(true)
+          .and()
+          .categorySyncIdEqualTo(category.syncId)
+          .findAll();
+
+      if (affectedRecurring.isNotEmpty) {
+        final fallbackCategory = await _isar.categorys
+            .filter()
+            .typeEqualTo(category.type)
+            .and()
+            .isActiveEqualTo(true)
+            .and()
+            .group((q) => q
+                .nameEqualTo('Uncategorized', caseSensitive: false)
+                .or()
+                .nameEqualTo('Lainnya', caseSensitive: false))
+            .findFirst();
+        final fallbackSyncId = fallbackCategory?.syncId;
+        for (final item in affectedRecurring) {
+          item.categorySyncId = fallbackSyncId;
+          item.updatedAt = DateTime.now();
+        }
+        await _isar.recurringTransactions.putAll(affectedRecurring);
+      }
     });
   }
 

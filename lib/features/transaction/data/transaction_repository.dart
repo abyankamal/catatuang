@@ -70,6 +70,9 @@ class TransactionRepository {
     if (!wallet.isActive) {
       throw Exception('Tidak dapat mencatat transaksi pada dompet yang dinonaktifkan.');
     }
+    if (wallet.isGoal && type != 'TRANSFER') {
+      throw Exception('Dompet tabungan (Goal) hanya dapat diubah melalui alokasi/penarikan tabungan.');
+    }
 
     final now = DateTime.now();
     final tx = Transaction()
@@ -604,6 +607,9 @@ class TransactionRepository {
       }
       if (!newWallet.isActive) {
         throw Exception('Tidak dapat memindahkan transaksi ke dompet yang dinonaktifkan.');
+      }
+      if (newWallet.isGoal && type != 'TRANSFER') {
+        throw Exception('Dompet tabungan (Goal) hanya dapat diubah melalui alokasi/penarikan tabungan.');
       }
 
       if (type == 'INCOME') {
