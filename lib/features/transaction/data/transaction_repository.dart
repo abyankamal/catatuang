@@ -476,11 +476,19 @@ class TransactionRepository {
             .transactionGroupIdEqualTo(tx.transactionGroupId!)
             .findAll();
 
+        final walletCache = <String, Wallet>{};
+        final now = DateTime.now();
         for (final groupTx in groupTxs) {
-          final wallet = await _isar.wallets
-              .filter()
-              .syncIdEqualTo(groupTx.walletSyncId)
-              .findFirst();
+          var wallet = walletCache[groupTx.walletSyncId];
+          if (wallet == null && !walletCache.containsKey(groupTx.walletSyncId)) {
+            wallet = await _isar.wallets
+                .filter()
+                .syncIdEqualTo(groupTx.walletSyncId)
+                .findFirst();
+            if (wallet != null) {
+              walletCache[groupTx.walletSyncId] = wallet;
+            }
+          }
 
           if (wallet != null) {
             if (groupTx.type == 'TRANSFER_OUT' || groupTx.type == 'EXPENSE') {
@@ -488,10 +496,12 @@ class TransactionRepository {
             } else if (groupTx.type == 'TRANSFER_IN' || groupTx.type == 'INCOME') {
               wallet.balance -= groupTx.amount;
             }
-            wallet.updatedAt = DateTime.now();
-            await _isar.wallets.put(wallet);
+            wallet.updatedAt = now;
           }
           await _isar.transactions.delete(groupTx.id);
+        }
+        if (walletCache.isNotEmpty) {
+          await _isar.wallets.putAll(walletCache.values.toList());
         }
       } else {
         // Standalone Income / Expense

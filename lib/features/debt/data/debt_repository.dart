@@ -371,11 +371,18 @@ class DebtRepository {
 
     await _isar.writeTxn(() async {
       if (revertLinkedTransactions) {
+        final walletCache = <String, Wallet>{};
         for (final tx in linkedTransactions) {
-          final wallet = await _isar.wallets
-              .filter()
-              .syncIdEqualTo(tx.walletSyncId)
-              .findFirst();
+          var wallet = walletCache[tx.walletSyncId];
+          if (wallet == null && !walletCache.containsKey(tx.walletSyncId)) {
+            wallet = await _isar.wallets
+                .filter()
+                .syncIdEqualTo(tx.walletSyncId)
+                .findFirst();
+            if (wallet != null) {
+              walletCache[tx.walletSyncId] = wallet;
+            }
+          }
 
           if (wallet != null) {
             // Reversal logic:
@@ -387,11 +394,13 @@ class DebtRepository {
               wallet.balance += tx.amount;
             }
             wallet.updatedAt = now;
-            await _isar.wallets.put(wallet);
           }
 
           // Hapus transaksi terkait
           await _isar.transactions.delete(tx.id);
+        }
+        if (walletCache.isNotEmpty) {
+          await _isar.wallets.putAll(walletCache.values.toList());
         }
       }
 

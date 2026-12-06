@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency_formatter.dart';
+import '../../../core/widgets/month_year_picker_sheet.dart';
 import '../application/budget_providers.dart';
 import '../data/budget_repository.dart';
 import 'widgets/budget_card.dart';
@@ -17,133 +18,17 @@ class BudgetListScreen extends ConsumerStatefulWidget {
 }
 
 class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
-  static const List<String> _monthsIndonesian = [
-    'Januari',
-    'Februari',
-    'Maret',
-    'April',
-    'Mei',
-    'Juni',
-    'Juli',
-    'Agustus',
-    'September',
-    'Oktober',
-    'November',
-    'Desember'
-  ];
+  static const List<String> _monthsIndonesian = MonthYearPickerSheet.monthsIndonesian;
 
   void _showMonthPicker(BuildContext context, WidgetRef ref, BudgetFilterState currentFilter) {
-    int tempYear = currentFilter.year;
-    int tempMonth = currentFilter.month;
-
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (context) {
-        return StatefulBuilder(
-          builder: (context, setModalState) {
-            return Container(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  // Drag Handle
-                  Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Header with Year Selector
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'Pilih Periode Anggaran',
-                        style: GoogleFonts.manrope(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.secondary,
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          IconButton(
-                            icon: const Icon(Icons.chevron_left_rounded),
-                            onPressed: () => setModalState(() => tempYear--),
-                          ),
-                          Text(
-                            tempYear.toString(),
-                            style: GoogleFonts.manrope(
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.chevron_right_rounded),
-                            onPressed: () => setModalState(() => tempYear++),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-
-                  // Months Grid
-                  GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3,
-                      crossAxisSpacing: 10,
-                      mainAxisSpacing: 10,
-                      childAspectRatio: 2.2,
-                    ),
-                    itemCount: 12,
-                    itemBuilder: (context, index) {
-                      final monthNum = index + 1;
-                      final isSelected = monthNum == tempMonth;
-
-                      return InkWell(
-                        onTap: () {
-                          setModalState(() => tempMonth = monthNum);
-                          ref.read(budgetFilterProvider.notifier).state =
-                              BudgetFilterState(year: tempYear, month: tempMonth);
-                          Navigator.pop(context);
-                        },
-                        borderRadius: BorderRadius.circular(12),
-                        child: Container(
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: isSelected ? AppColors.primary : Colors.grey.shade100,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: Text(
-                            _monthsIndonesian[index],
-                            style: GoogleFonts.manrope(
-                              fontSize: 13,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
-                              color: isSelected ? Colors.white : Colors.black87,
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                ],
-              ),
-            );
-          },
-        );
+    MonthYearPickerSheet.show(
+      context,
+      initialYear: currentFilter.year,
+      initialMonth: currentFilter.month,
+      title: 'Pilih Periode Anggaran',
+      onSelected: (year, month) {
+        ref.read(budgetFilterProvider.notifier).state =
+            BudgetFilterState(year: year, month: month);
       },
     );
   }

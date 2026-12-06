@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/currency_formatter.dart';
+import '../../../core/utils/icon_mapper.dart';
 import '../../budget/presentation/widgets/dashboard_budget_card.dart';
 import '../../category/domain/category.dart';
 import '../../debt/application/debt_providers.dart';
@@ -173,27 +174,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   }
 
   Widget _buildHeader() {
-    IconData getAvatarIconData(String? iconName) {
-      switch (iconName) {
-        case 'face':
-          return Icons.face_rounded;
-        case 'account_circle':
-          return Icons.account_circle_rounded;
-        case 'work':
-          return Icons.work_rounded;
-        case 'savings':
-          return Icons.savings_rounded;
-        case 'pets':
-          return Icons.pets_rounded;
-        case 'star':
-          return Icons.star_rounded;
-        case 'emoji_emotions':
-          return Icons.emoji_emotions_rounded;
-        case 'person':
-        default:
-          return Icons.person_rounded;
-      }
-    }
 
     String getTimeBasedGreeting() {
       final hour = DateTime.now().hour;
@@ -333,7 +313,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 ),
                 child: Center(
                   child: Icon(
-                    getAvatarIconData(avatarIcon),
+                    AppIconMapper.getAvatarIcon(avatarIcon),
                     color: Colors.white,
                     size: 20,
                   ),

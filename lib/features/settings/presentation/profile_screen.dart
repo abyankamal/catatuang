@@ -8,8 +8,12 @@ import '../../../core/utils/date_formatter.dart';
 import '../../../core/utils/icon_mapper.dart';
 import '../../auth/presentation/pin_lock_screen.dart';
 import '../../backup/data/backup_restore_service.dart';
+import '../../budget/application/budget_providers.dart';
 import '../../dashboard/application/dashboard_providers.dart';
+import '../../debt/application/debt_providers.dart';
+import '../../notification/application/notification_providers.dart';
 import '../../transaction/application/recurring_transaction_controller.dart';
+import '../../transaction/application/transaction_history_provider.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -343,6 +347,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         ref.invalidate(recurringTransactionListStreamProvider);
         ref.invalidate(activeRecurringStreamProvider);
         ref.invalidate(dueManualRecurringProvider);
+        ref.invalidate(monthlyBudgetSummaryProvider);
+        ref.invalidate(currentMonthBudgetSummaryProvider);
+        ref.invalidate(debtSummaryProvider);
+        ref.invalidate(activeRemindersProvider);
+        ref.invalidate(budgetFilterProvider);
+        ref.invalidate(transactionHistoryFilterProvider);
       }
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -404,6 +414,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         ref.invalidate(recurringTransactionListStreamProvider);
         ref.invalidate(activeRecurringStreamProvider);
         ref.invalidate(dueManualRecurringProvider);
+        ref.invalidate(monthlyBudgetSummaryProvider);
+        ref.invalidate(currentMonthBudgetSummaryProvider);
+        ref.invalidate(debtSummaryProvider);
+        ref.invalidate(activeRemindersProvider);
+        ref.invalidate(budgetFilterProvider);
+        ref.invalidate(transactionHistoryFilterProvider);
 
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
