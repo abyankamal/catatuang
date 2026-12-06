@@ -69,12 +69,24 @@ class _AddGoalScreenState extends ConsumerState<AddGoalScreen> {
 
     try {
       if (isEditMode) {
-        await ref.read(goalControllerProvider.notifier).updateGoal(
+        final success = await ref.read(goalControllerProvider.notifier).updateGoal(
           id: widget.existingGoal!.id,
           name: name,
           targetAmount: targetAmount,
           targetDate: _selectedDate,
         );
+        if (!success) {
+          if (mounted) {
+            final error = ref.read(goalControllerProvider).error;
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Gagal: ${error ?? 'Terjadi kesalahan'}'),
+                backgroundColor: AppColors.expense,
+              ),
+            );
+          }
+          return;
+        }
       } else {
         await ref.read(goalControllerProvider.notifier).addGoal(
           name: name,
