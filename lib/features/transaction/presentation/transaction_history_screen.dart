@@ -107,14 +107,14 @@ class TransactionHistoryScreen extends ConsumerWidget {
                       children: [
                         Text(
                           category.name,
-                          style: GoogleFonts.outfit(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         Text(
                           _detailDateTimeFormat.format(tx.date),
-                          style: GoogleFonts.outfit(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 12,
                             color: Colors.grey.shade600,
                           ),
@@ -124,7 +124,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                   ),
                   Text(
                     '${tx.type == 'INCOME' ? '+' : tx.type == 'EXPENSE' ? '-' : ''}${CurrencyFormatter.format(tx.amount)}',
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: tx.type == 'INCOME'
@@ -158,7 +158,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                       isTransferTx
                           ? 'Hapus Transaksi Transfer'
                           : 'Hapus Transaksi Pembayaran Utang',
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.plusJakartaSans(
                         color: AppColors.expense,
                         fontWeight: FontWeight.bold,
                       ),
@@ -177,7 +177,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                   isTransferTx
                       ? '* Transaksi transfer tidak dapat diedit langsung untuk menjaga konsistensi saldo. Silakan hapus dan catat ulang transfer jika ada kesalahan.'
                       : '* Transaksi pembayaran utang/piutang tidak dapat diedit langsung. Silakan hapus transaksi ini (saldo & progres utang akan otomatis disesuaikan) lalu catat ulang dari menu Utang & Piutang.',
-                  style: GoogleFonts.hankenGrotesk(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
                     color: Colors.grey.shade600,
                   ),
@@ -195,7 +195,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                         icon: const Icon(Icons.delete_outline, color: AppColors.expense),
                         label: Text(
                           'Hapus',
-                          style: GoogleFonts.outfit(color: AppColors.expense),
+                          style: GoogleFonts.plusJakartaSans(color: AppColors.expense),
                         ),
                         style: OutlinedButton.styleFrom(
                           side: const BorderSide(color: AppColors.expense),
@@ -223,7 +223,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                         icon: const Icon(Icons.edit_outlined, color: Colors.white),
                         label: Text(
                           'Edit',
-                          style: GoogleFonts.outfit(
+                          style: GoogleFonts.plusJakartaSans(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
                           ),
@@ -253,14 +253,14 @@ class TransactionHistoryScreen extends ConsumerWidget {
       children: [
         Text(
           label,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.plusJakartaSans(
             color: Colors.grey.shade600,
             fontSize: 14,
           ),
         ),
         Text(
           value,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.plusJakartaSans(
             color: AppColors.secondary,
             fontWeight: FontWeight.w600,
             fontSize: 14,
@@ -292,18 +292,18 @@ class TransactionHistoryScreen extends ConsumerWidget {
         return AlertDialog(
           title: Text(
             'Hapus Transaksi?',
-            style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+            style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
           ),
           content: Text(
             'Transaksi ini akan dihapus dan saldo dompet akan dikembalikan sesuai jumlah transaksi (Reversal Pattern).',
-            style: GoogleFonts.outfit(fontSize: 14),
+            style: GoogleFonts.plusJakartaSans(fontSize: 14),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
               child: Text(
                 'Batal',
-                style: GoogleFonts.outfit(color: Colors.grey),
+                style: GoogleFonts.plusJakartaSans(color: Colors.grey),
               ),
             ),
             ElevatedButton(
@@ -328,7 +328,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
               style: ElevatedButton.styleFrom(backgroundColor: AppColors.expense),
               child: Text(
                 'Hapus',
-                style: GoogleFonts.outfit(color: Colors.white),
+                style: GoogleFonts.plusJakartaSans(color: Colors.white),
               ),
             ),
           ],
@@ -359,7 +359,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
         elevation: 0,
         title: Text(
           'Riwayat Transaksi',
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.plusJakartaSans(
             color: AppColors.secondary,
             fontWeight: FontWeight.bold,
             fontSize: 20,
@@ -407,7 +407,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                             const SizedBox(width: 8),
                             Text(
                               '${_monthsIndonesian[filter.month - 1]} ${filter.year}',
-                              style: GoogleFonts.outfit(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.primary,
@@ -439,7 +439,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                             value: filter.walletSyncId,
                             hint: Text(
                               'Semua Dompet',
-                              style: GoogleFonts.outfit(fontSize: 13),
+                              style: GoogleFonts.plusJakartaSans(fontSize: 13),
                             ),
                             isExpanded: true,
                             items: [
@@ -447,7 +447,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                                 value: null,
                                 child: Text(
                                   'Semua Dompet',
-                                  style: GoogleFonts.outfit(fontSize: 13),
+                                  style: GoogleFonts.plusJakartaSans(fontSize: 13),
                                 ),
                               ),
                               ...wallets.map(
@@ -457,7 +457,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                                     w.isGoal
                                         ? '🎯 ${w.name} (Tabungan)'
                                         : '💳 ${w.name}',
-                                    style: GoogleFonts.outfit(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 13,
                                       color: w.isGoal
                                           ? AppColors.primary
@@ -498,19 +498,19 @@ class TransactionHistoryScreen extends ConsumerWidget {
                             items: [
                               DropdownMenuItem(
                                 value: 'ALL',
-                                child: Text('Semua Tipe', style: GoogleFonts.outfit(fontSize: 13)),
+                                child: Text('Semua Tipe', style: GoogleFonts.plusJakartaSans(fontSize: 13)),
                               ),
                               DropdownMenuItem(
                                 value: 'EXPENSE',
-                                child: Text('Pengeluaran', style: GoogleFonts.outfit(fontSize: 13)),
+                                child: Text('Pengeluaran', style: GoogleFonts.plusJakartaSans(fontSize: 13)),
                               ),
                               DropdownMenuItem(
                                 value: 'INCOME',
-                                child: Text('Pemasukan', style: GoogleFonts.outfit(fontSize: 13)),
+                                child: Text('Pemasukan', style: GoogleFonts.plusJakartaSans(fontSize: 13)),
                               ),
                               DropdownMenuItem(
                                 value: 'TRANSFER',
-                                child: Text('Transfer', style: GoogleFonts.outfit(fontSize: 13)),
+                                child: Text('Transfer', style: GoogleFonts.plusJakartaSans(fontSize: 13)),
                               ),
                             ],
                             onChanged: (val) {
@@ -558,7 +558,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                             const SizedBox(width: 4),
                             Text(
                               'Pemasukan',
-                              style: GoogleFonts.outfit(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 12,
                                 color: Colors.grey.shade600,
                               ),
@@ -568,10 +568,12 @@ class TransactionHistoryScreen extends ConsumerWidget {
                         const SizedBox(height: 4),
                         Text(
                           CurrencyFormatter.format(summary.totalIncome),
-                          style: GoogleFonts.outfit(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.income,
+                          style: AppTheme.tabularStyle(
+                            GoogleFonts.plusJakartaSans(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.income,
+                            ),
                           ),
                         ),
                       ],
@@ -594,7 +596,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                               const SizedBox(width: 4),
                               Text(
                                 'Pengeluaran',
-                                style: GoogleFonts.outfit(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 12,
                                   color: Colors.grey.shade600,
                                 ),
@@ -604,10 +606,12 @@ class TransactionHistoryScreen extends ConsumerWidget {
                           const SizedBox(height: 4),
                           Text(
                             CurrencyFormatter.format(summary.totalExpense),
-                            style: GoogleFonts.outfit(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.expense,
+                            style: AppTheme.tabularStyle(
+                              GoogleFonts.plusJakartaSans(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.expense,
+                              ),
                             ),
                           ),
                         ],
@@ -630,7 +634,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
               error: (err, stack) => Center(
                 child: Text(
                   'Terjadi kesalahan: $err',
-                  style: GoogleFonts.outfit(color: AppColors.expense),
+                  style: GoogleFonts.plusJakartaSans(color: AppColors.expense),
                 ),
               ),
               data: (groupedList) {
@@ -649,7 +653,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                           const SizedBox(height: 16),
                           Text(
                             'Belum Ada Transaksi',
-                            style: GoogleFonts.outfit(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
                               color: AppColors.secondary,
@@ -659,7 +663,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                           Text(
                             'Tidak ada catatan transaksi pada periode ini.',
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.outfit(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 14,
                               color: Colors.grey.shade600,
                             ),
@@ -684,7 +688,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Text(
                             group.formattedHeaderDate,
-                            style: GoogleFonts.outfit(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: Colors.grey.shade600,
@@ -692,22 +696,22 @@ class TransactionHistoryScreen extends ConsumerWidget {
                           ),
                         ),
                         Card(
+                          color: AppColors.cardSurface,
                           elevation: 0,
                           margin: EdgeInsets.zero,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(16),
-                            side: BorderSide(color: Colors.grey.shade200),
                           ),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               for (int i = 0; i < txsInDate.length; i++) ...[
                                 if (i > 0)
-                                  Divider(
+                                  const Divider(
                                     height: 1,
                                     indent: 16,
                                     endIndent: 16,
-                                    color: Colors.grey.shade100,
+                                    color: AppColors.hairlineBorder,
                                   ),
                                 () {
                                   final tx = txsInDate[i];
@@ -730,7 +734,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                                           ? AppColors.income.withAlpha(20)
                                           : isExpense
                                               ? AppColors.expense.withAlpha(20)
-                                              : Colors.blue.withAlpha(20),
+                                              : AppColors.transfer.withAlpha(20),
                                       child: Icon(
                                         isIncome
                                             ? Icons.arrow_downward
@@ -741,7 +745,7 @@ class TransactionHistoryScreen extends ConsumerWidget {
                                             ? AppColors.income
                                             : isExpense
                                                 ? AppColors.expense
-                                                : Colors.blue,
+                                                : AppColors.transfer,
                                         size: 20,
                                       ),
                                     ),
@@ -749,28 +753,30 @@ class TransactionHistoryScreen extends ConsumerWidget {
                                       tx.description != null && tx.description!.isNotEmpty
                                           ? tx.description!
                                           : category.name,
-                                      style: GoogleFonts.outfit(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontWeight: FontWeight.w600,
                                         fontSize: 15,
                                       ),
                                     ),
                                     subtitle: Text(
                                       '${wallet.name} • ${_timeFormat.format(tx.date)}',
-                                      style: GoogleFonts.outfit(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         color: Colors.grey.shade600,
                                       ),
                                     ),
                                     trailing: Text(
                                       '${isIncome ? '+' : isExpense ? '-' : ''}${CurrencyFormatter.format(tx.amount)}',
-                                      style: GoogleFonts.outfit(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 15,
-                                        color: isIncome
-                                            ? AppColors.income
-                                            : isExpense
-                                                ? AppColors.expense
-                                                : AppColors.secondary,
+                                      style: AppTheme.tabularStyle(
+                                        GoogleFonts.plusJakartaSans(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 15,
+                                          color: isIncome
+                                              ? AppColors.income
+                                              : isExpense
+                                                  ? AppColors.expense
+                                                  : AppColors.transfer,
+                                        ),
                                       ),
                                     ),
                                   );
