@@ -160,7 +160,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
         elevation: 0,
         title: Text(
           'Tarik Dana Tabungan',
-          style: GoogleFonts.manrope(
+          style: GoogleFonts.plusJakartaSans(
             fontWeight: FontWeight.bold,
             color: AppColors.secondary,
           ),
@@ -218,7 +218,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
                                   children: [
                                     Text(
                                       goal != null && goal.name.isNotEmpty ? goal.name : 'Target Tabungan',
-                                      style: GoogleFonts.manrope(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: AppColors.secondary,
@@ -229,7 +229,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
                                     const SizedBox(height: 2),
                                     Text(
                                       'Target: ${CurrencyFormatter.format(target)}',
-                                      style: GoogleFonts.hankenGrotesk(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         color: Colors.grey.shade600,
                                       ),
@@ -251,7 +251,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
                                   children: [
                                     Text(
                                       'Saldo Tersedia untuk Ditarik',
-                                      style: GoogleFonts.hankenGrotesk(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         color: Colors.grey.shade600,
                                       ),
@@ -261,7 +261,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
                                     const SizedBox(height: 2),
                                     Text(
                                       CurrencyFormatter.format(balance),
-                                      style: GoogleFonts.manrope(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 20,
                                         fontWeight: FontWeight.w800,
                                         color: AppColors.primary,
@@ -281,7 +281,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
                                 ),
                                 child: Text(
                                   '${(progress * 100).toStringAsFixed(0)}% Terkumpul',
-                                  style: GoogleFonts.manrope(
+                                  style: GoogleFonts.plusJakartaSans(
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.primary,
@@ -302,7 +302,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
                         _buildLabel('Nominal Penarikan (Rp) *'),
                         Text(
                           'Pilih Cepat',
-                          style: GoogleFonts.hankenGrotesk(fontSize: 12, color: Colors.grey.shade500),
+                          style: GoogleFonts.plusJakartaSans(fontSize: 12, color: Colors.grey.shade500),
                         ),
                       ],
                     ),
@@ -327,16 +327,16 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
                     TextFormField(
                       controller: _amountController,
                       keyboardType: TextInputType.number,
-                      style: GoogleFonts.jetBrainsMono(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                         color: AppColors.secondary,
                       ),
                       decoration: InputDecoration(
                         hintText: '0',
-                        hintStyle: GoogleFonts.jetBrainsMono(color: Colors.grey.shade300),
+                        hintStyle: GoogleFonts.plusJakartaSans(color: Colors.grey.shade300),
                         prefixText: 'Rp ',
-                        prefixStyle: GoogleFonts.jetBrainsMono(
+                        prefixStyle: GoogleFonts.plusJakartaSans(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: AppColors.secondary,
@@ -408,12 +408,12 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
                                       const SizedBox(width: 10),
                                       Text(
                                         w.name,
-                                        style: GoogleFonts.hankenGrotesk(fontWeight: FontWeight.w600),
+                                        style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.w600),
                                       ),
                                       const Spacer(),
                                       Text(
                                         CurrencyFormatter.format(w.balance),
-                                        style: GoogleFonts.jetBrainsMono(
+                                        style: GoogleFonts.plusJakartaSans(
                                           fontSize: 12,
                                           color: Colors.grey.shade600,
                                         ),
@@ -455,7 +455,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
                             Expanded(
                               child: Text(
                                 DateFormatter.formatFullDate(_selectedDate),
-                                style: GoogleFonts.hankenGrotesk(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.secondary,
@@ -477,7 +477,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
                       controller: _notesController,
                       decoration: InputDecoration(
                         hintText: 'Contoh: Realisasi impian / Kebutuhan darurat',
-                        hintStyle: GoogleFonts.hankenGrotesk(color: Colors.grey.shade400),
+                        hintStyle: GoogleFonts.plusJakartaSans(color: Colors.grey.shade400),
                         prefixIcon: const Icon(Icons.edit_note_rounded, color: AppColors.primary),
                         filled: true,
                         fillColor: AppColors.neutral,
@@ -515,7 +515,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
                   ? const CircularProgressIndicator(color: Colors.white)
                   : Text(
                       'Cairkan Dana Tabungan',
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -542,7 +542,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
         ),
         child: Text(
           label,
-          style: GoogleFonts.manrope(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 12,
             fontWeight: FontWeight.bold,
             color: isFull ? AppColors.primary : AppColors.secondary,
@@ -555,7 +555,7 @@ class _WithdrawGoalScreenState extends ConsumerState<WithdrawGoalScreen> {
   Widget _buildLabel(String text) {
     return Text(
       text,
-      style: GoogleFonts.hankenGrotesk(
+      style: GoogleFonts.plusJakartaSans(
         fontSize: 14,
         fontWeight: FontWeight.w600,
         color: AppColors.secondary,

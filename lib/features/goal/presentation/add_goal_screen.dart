@@ -129,7 +129,7 @@ class _AddGoalScreenState extends ConsumerState<AddGoalScreen> {
         elevation: 0,
         title: Text(
           isEditMode ? 'Edit Tujuan' : 'Tambah Tujuan',
-          style: GoogleFonts.manrope(
+          style: GoogleFonts.plusJakartaSans(
             fontWeight: FontWeight.bold,
             color: AppColors.secondary,
           ),
@@ -150,7 +150,7 @@ class _AddGoalScreenState extends ConsumerState<AddGoalScreen> {
                   children: [
                     Text(
                       'Mulai nabung untuk impianmu!',
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
                         color: AppColors.secondary,
@@ -159,7 +159,7 @@ class _AddGoalScreenState extends ConsumerState<AddGoalScreen> {
                     const SizedBox(height: 8),
                     Text(
                       'Tentukan target dan batas waktu tabungan ini.',
-                      style: GoogleFonts.hankenGrotesk(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         color: Colors.grey.shade600,
                       ),
@@ -217,7 +217,7 @@ class _AddGoalScreenState extends ConsumerState<AddGoalScreen> {
                                 _selectedDate != null 
                                     ? '${_selectedDate!.day}/${_selectedDate!.month}/${_selectedDate!.year}'
                                     : 'Pilih Tanggal',
-                                style: GoogleFonts.hankenGrotesk(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 15,
                                   color: _selectedDate != null ? AppColors.secondary : Colors.grey.shade500,
                                 ),
@@ -260,7 +260,7 @@ class _AddGoalScreenState extends ConsumerState<AddGoalScreen> {
                 ? const CircularProgressIndicator(color: Colors.white)
                 : Text(
                     isEditMode ? 'Simpan Perubahan' : 'Buat Tujuan',
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -275,7 +275,7 @@ class _AddGoalScreenState extends ConsumerState<AddGoalScreen> {
   Widget _buildLabel(String text) {
     return Text(
       text,
-      style: GoogleFonts.hankenGrotesk(
+      style: GoogleFonts.plusJakartaSans(
         fontSize: 14,
         fontWeight: FontWeight.w600,
         color: AppColors.secondary,
@@ -286,7 +286,7 @@ class _AddGoalScreenState extends ConsumerState<AddGoalScreen> {
   InputDecoration _inputDecoration({required String hint, required IconData icon}) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: GoogleFonts.hankenGrotesk(color: Colors.grey.shade400),
+      hintStyle: GoogleFonts.plusJakartaSans(color: Colors.grey.shade400),
       prefixIcon: Icon(icon, color: AppColors.primary),
       filled: true,
       fillColor: AppColors.neutral,

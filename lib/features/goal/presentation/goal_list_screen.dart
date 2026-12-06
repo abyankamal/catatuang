@@ -23,7 +23,7 @@ class GoalListScreen extends ConsumerWidget {
         elevation: 0,
         title: Text(
           'Tujuan Tabungan',
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.plusJakartaSans(
             color: AppColors.secondary,
             fontWeight: FontWeight.bold,
             fontSize: 20,
@@ -55,7 +55,7 @@ class GoalListScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(24.0),
               child: Text(
                 'Gagal memuat target tabungan: $err',
-                style: GoogleFonts.outfit(color: AppColors.expense),
+                style: GoogleFonts.plusJakartaSans(color: AppColors.expense),
               ),
             ),
           ),
@@ -79,7 +79,7 @@ class GoalListScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             Text(
               'Belum Ada Target Tabungan',
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: AppColors.secondary,
@@ -89,7 +89,7 @@ class GoalListScreen extends ConsumerWidget {
             Text(
               'Mulai buat target tabungan untuk impianmu!\nUang yang kamu sisihkan akan tersimpan rapi.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 14,
                 color: Colors.grey.shade600,
               ),
@@ -104,7 +104,7 @@ class GoalListScreen extends ConsumerWidget {
               ),
               label: Text(
                 'Buat Target Sekarang',
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.plusJakartaSans(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                 ),
@@ -139,18 +139,18 @@ class _GoalCard extends ConsumerWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(
           'Hapus Tujuan Tabungan?',
-          style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
         ),
         content: Text(
           goal.balance > 0
               ? 'Tabungan "${goal.name}" masih memiliki saldo Rp ${goal.balance.toInt()}. Silakan tarik dana terlebih dahulu sebelum menghapus.'
               : 'Apakah Anda yakin ingin menghapus tujuan tabungan "${goal.name}"?',
-          style: GoogleFonts.outfit(),
+          style: GoogleFonts.plusJakartaSans(),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: Text('Batal', style: GoogleFonts.outfit(color: Colors.grey.shade600)),
+            child: Text('Batal', style: GoogleFonts.plusJakartaSans(color: Colors.grey.shade600)),
           ),
           if (goal.balance <= 0)
             ElevatedButton(
@@ -172,7 +172,7 @@ class _GoalCard extends ConsumerWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.expense,
               ),
-              child: Text('Hapus', style: GoogleFonts.outfit(color: Colors.white)),
+              child: Text('Hapus', style: GoogleFonts.plusJakartaSans(color: Colors.white)),
             ),
         ],
       ),
@@ -186,11 +186,11 @@ class _GoalCard extends ConsumerWidget {
     final progress = target > 0 ? (balance / target).clamp(0.0, 1.0) : 0.0;
 
     return Card(
+      color: AppColors.cardSurface,
       elevation: 0,
       margin: const EdgeInsets.only(bottom: 12),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Colors.grey.shade200),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -203,7 +203,7 @@ class _GoalCard extends ConsumerWidget {
                 Expanded(
                   child: Text(
                     goal.name,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: AppColors.secondary,
@@ -220,20 +220,26 @@ class _GoalCard extends ConsumerWidget {
                   ),
                   decoration: BoxDecoration(
                     color: progress >= 1.0
-                        ? Colors.green.shade50
-                        : AppColors.primary.withAlpha(20),
-                    borderRadius: BorderRadius.circular(12),
+                        ? AppColors.incomeLight
+                        : progress >= 0.75
+                            ? AppColors.accent.withAlpha(24)
+                            : AppColors.primary.withAlpha(20),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     progress >= 1.0
-                        ? 'Tercapai 🎉'
+                        ? 'Tercapai'
                         : '${(progress * 100).toStringAsFixed(0)}%',
-                    style: GoogleFonts.outfit(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: progress >= 1.0
-                          ? Colors.green.shade700
-                          : AppColors.primary,
+                    style: AppTheme.tabularStyle(
+                      GoogleFonts.plusJakartaSans(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: progress >= 1.0
+                            ? AppColors.income
+                            : progress >= 0.75
+                                ? AppColors.accent
+                                : AppColors.primary,
+                      ),
                     ),
                   ),
                 ),
@@ -257,7 +263,7 @@ class _GoalCard extends ConsumerWidget {
                           children: [
                             const Icon(Icons.arrow_outward_rounded, size: 18, color: AppColors.primary),
                             const SizedBox(width: 8),
-                            Text('Tarik Dana', style: GoogleFonts.outfit()),
+                            Text('Tarik Dana', style: GoogleFonts.plusJakartaSans()),
                           ],
                         ),
                       ),
@@ -267,7 +273,7 @@ class _GoalCard extends ConsumerWidget {
                         children: [
                           const Icon(Icons.edit_outlined, size: 18, color: Colors.blue),
                           const SizedBox(width: 8),
-                          Text('Edit', style: GoogleFonts.outfit()),
+                          Text('Edit', style: GoogleFonts.plusJakartaSans()),
                         ],
                       ),
                     ),
@@ -277,7 +283,7 @@ class _GoalCard extends ConsumerWidget {
                         children: [
                           const Icon(Icons.delete_outline, size: 18, color: AppColors.expense),
                           const SizedBox(width: 8),
-                          Text('Hapus', style: GoogleFonts.outfit(color: AppColors.expense)),
+                          Text('Hapus', style: GoogleFonts.plusJakartaSans(color: AppColors.expense)),
                         ],
                       ),
                     ),
@@ -293,9 +299,13 @@ class _GoalCard extends ConsumerWidget {
               child: LinearProgressIndicator(
                 value: progress,
                 minHeight: 10,
-                backgroundColor: Colors.grey.shade100,
+                backgroundColor: AppColors.hairlineBorder,
                 valueColor: AlwaysStoppedAnimation<Color>(
-                  progress >= 1.0 ? Colors.green : AppColors.primary,
+                  progress >= 1.0
+                      ? AppColors.income
+                      : progress >= 0.75
+                          ? AppColors.accent
+                          : AppColors.primary,
                 ),
               ),
             ),
@@ -311,7 +321,7 @@ class _GoalCard extends ConsumerWidget {
                     children: [
                       Text(
                         'Terkumpul',
-                        style: GoogleFonts.outfit(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
                           color: Colors.grey.shade600,
                         ),
@@ -319,7 +329,7 @@ class _GoalCard extends ConsumerWidget {
                       const SizedBox(height: 2),
                       Text(
                         CurrencyFormatter.format(balance),
-                        style: GoogleFonts.outfit(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                           color: AppColors.primary,
@@ -337,7 +347,7 @@ class _GoalCard extends ConsumerWidget {
                     children: [
                       Text(
                         'Target',
-                        style: GoogleFonts.outfit(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 12,
                           color: Colors.grey.shade600,
                         ),
@@ -345,7 +355,7 @@ class _GoalCard extends ConsumerWidget {
                       const SizedBox(height: 2),
                       Text(
                         CurrencyFormatter.format(target),
-                        style: GoogleFonts.outfit(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                           color: AppColors.secondary,
@@ -378,7 +388,7 @@ class _GoalCard extends ConsumerWidget {
                         Expanded(
                           child: Text(
                             DateFormatter.formatShortDate(goal.targetDate!),
-                            style: GoogleFonts.outfit(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 12,
                               color: Colors.grey.shade600,
                               fontWeight: FontWeight.w600,
@@ -406,7 +416,7 @@ class _GoalCard extends ConsumerWidget {
                           icon: const Icon(Icons.arrow_outward_rounded, size: 14, color: AppColors.primary),
                           label: Text(
                             'Tarik',
-                            style: GoogleFonts.outfit(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 13,
                               fontWeight: FontWeight.bold,
                               color: AppColors.primary,
@@ -432,7 +442,7 @@ class _GoalCard extends ConsumerWidget {
                         icon: const Icon(Icons.add, size: 16, color: Colors.white),
                         label: Text(
                           'Nabung',
-                          style: GoogleFonts.outfit(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
                             color: Colors.white,

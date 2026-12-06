@@ -104,7 +104,7 @@ class _TopUpGoalScreenState extends ConsumerState<TopUpGoalScreen> {
         elevation: 0,
         title: Text(
           'Nabung',
-          style: GoogleFonts.manrope(
+          style: GoogleFonts.plusJakartaSans(
             fontWeight: FontWeight.bold,
             color: AppColors.secondary,
           ),
@@ -125,7 +125,7 @@ class _TopUpGoalScreenState extends ConsumerState<TopUpGoalScreen> {
                   children: [
                     Text(
                       'Tabung untuk $goalName',
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 20,
                         fontWeight: FontWeight.w800,
                         color: AppColors.secondary,
@@ -134,7 +134,7 @@ class _TopUpGoalScreenState extends ConsumerState<TopUpGoalScreen> {
                     const SizedBox(height: 8),
                     Text(
                       'Uang yang ditabung akan dipindahkan ke kantong virtual ini.',
-                      style: GoogleFonts.hankenGrotesk(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         color: Colors.grey.shade600,
                       ),
@@ -148,7 +148,7 @@ class _TopUpGoalScreenState extends ConsumerState<TopUpGoalScreen> {
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         hintText: 'Contoh: 50000',
-                        hintStyle: GoogleFonts.hankenGrotesk(color: Colors.grey.shade400),
+                        hintStyle: GoogleFonts.plusJakartaSans(color: Colors.grey.shade400),
                         prefixIcon: const Icon(Icons.payments_rounded, color: AppColors.primary),
                         filled: true,
                         fillColor: AppColors.neutral,
@@ -196,7 +196,7 @@ class _TopUpGoalScreenState extends ConsumerState<TopUpGoalScreen> {
                                 _selectedWallet != null 
                                     ? '${_selectedWallet!.name} (${CurrencyFormatter.format(_selectedWallet!.balance)})'
                                     : 'Pilih Kantong',
-                                style: GoogleFonts.hankenGrotesk(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 15,
                                   color: _selectedWallet != null ? AppColors.secondary : Colors.grey.shade500,
                                 ),
@@ -226,7 +226,7 @@ class _TopUpGoalScreenState extends ConsumerState<TopUpGoalScreen> {
                           ? const CircularProgressIndicator(color: Colors.white)
                           : Text(
                               'Nabung Sekarang',
-                              style: GoogleFonts.manrope(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 16,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -246,7 +246,7 @@ class _TopUpGoalScreenState extends ConsumerState<TopUpGoalScreen> {
   Widget _buildLabel(String text) {
     return Text(
       text,
-      style: GoogleFonts.hankenGrotesk(
+      style: GoogleFonts.plusJakartaSans(
         fontSize: 14,
         fontWeight: FontWeight.w600,
         color: AppColors.secondary,
@@ -284,7 +284,7 @@ class _TopUpGoalScreenState extends ConsumerState<TopUpGoalScreen> {
                         backgroundColor: AppColors.neutral,
                         child: Icon(Icons.account_balance_wallet_rounded, color: AppColors.primary),
                       ),
-                      title: Text(wallet.name, style: GoogleFonts.manrope(fontWeight: FontWeight.bold)),
+                      title: Text(wallet.name, style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold)),
                       subtitle: Text('Saldo: ${CurrencyFormatter.format(wallet.balance)}'),
                       onTap: () {
                         setState(() {
