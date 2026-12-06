@@ -5,7 +5,7 @@
 ## 0. ARAH DESAIN & DIALS (ANTI-SLOP DIRECTION)
 - **Design Read:** Aplikasi keuangan pribadi offline-first untuk pengguna harian di Indonesia, dengan gaya *Modern Ledger* yang tegas, mudah dipindai, dan kontras.
 - **Dial:** `ENERGY 2 / RHYTHM 2 / MOTION 1`
-  - **ENERGY 2 (Balanced & Kontras):** Kartu ringkasan utama tampil tegas dengan permukaan gelap (`#141817`) di atas latar kertas hangat (`#F6F5F1`), sementara daftar transaksi tetap tenang dan rapi.
+  - **ENERGY 2 (Balanced & Kontras):** Kartu ringkasan utama tampil tegas dengan permukaan gelap berdimensi (`#1D2220` ke `#121615`) di atas latar kertas hangat (`#F6F5F1`), sementara daftar transaksi duduk lapang tanpa banyak kotak pembungkus.
   - **RHYTHM 2 (Konsisten dengan Variasi Terarah):** Struktur layar mengikuti hierarki keputusan pengguna (ringkasan utama -> aksi/progres -> daftar kronologis), bukan grid kartu yang seragam.
   - **MOTION 1 (Fungsional Saja):** Tidak ada animasi loop, pulse, atau dekorasi mengambang. Transisi hanya dipakai untuk umpan balik interaksi (buka/tutup `ModalBottomSheet`, perubahan progress bar, dan loading tombol).
 - **Focal Point:** Setiap layar hanya memiliki **1 titik fokus utama** (misal: di Dashboard adalah Kartu Saldo Utama; di Transaksi adalah daftar kronologis dengan filter aktif).
@@ -39,13 +39,16 @@
   - Padding horizontal standar layar: `16px`.
   - Jarak antar bagian berbeda: `24px` (lebih renggang dari jarak antar item `8px - 12px` untuk menciptakan ritme visual).
 - **Border Radius (Konsisten & Tidak Serba Pill):**
+  - **Hero Card:** `20px` (Memberi kesan kartu fisik yang lebih lembut dan berwibawa).
   - **Card & ModalBottomSheet:** `16px`.
-  - **Button & Input Field:** `12px` (Konsisten kotak-membulat; **dilarang** membuat semua tombol, card, dan input berbentuk kapsul/pill).
-  - **Badge / Filter Chip:** `8px` (atau kapsul hanya untuk status chip kecil yang butuh pembeda jelas dari tombol).
-- **Elevation & Shadow (Hierarki Datar):**
-  - Kartu konten dan baris daftar duduk **datar** (`elevation: 0`) dengan border `1px` `#E5E4DE`.
-  - Bayangan (*shadow*) hanya diizinkan pada elemen yang memang melayang di atas konten: `FloatingActionButton` dan `ModalBottomSheet`.
-  - **Dilarang** menggunakan *glow*, *glassmorphism/blur* berlapis, atau garis aksen warna di sisi kiri kartu (*colored left stripe*) hanya sebagai hiasan.
+  - **Button & Input Field:** `14px` (Ramah disentuh, namun tetap konsisten kotak-membulat dan tidak serba kapsul/pill).
+  - **Badge / Filter Chip:** `10px` (atau kapsul hanya untuk status chip kecil yang butuh pembeda jelas dari tombol).
+- **Elevation & Shadow (Hierarki Berdimensi Tanpa Slop):**
+  - **Hero Card:** Boleh menggunakan gradasi tonal satu warna yang halus (`#1D2220` ke `#121615`) dan bayangan netral lembut (`opacity 8-10%`, `blur 20`, `offset Y: 8`) agar terasa terangkat sebagai titik fokus utama.
+  - **Kartu Ringkasan (Target / Chart):** Gunakan permukaan `#FFFFFF` dengan bayangan netral sangat halus (`opacity 4%`, `blur 12`) tanpa perlu border `1px` di sekelilingnya, sehingga tidak terasa seperti kotak form yang kaku.
+  - **Daftar Transaksi:** Tidak perlu dibungkus kotak ber-border; biarkan item duduk langsung di atas latar `#F6F5F1` (atau permukaan putih tanpa border) dengan garis pemisah tipis `#E5E4DE` antar baris agar layar terasa lega.
+  - **Elemen Melayang:** `FloatingActionButton` dan `ModalBottomSheet` tetap menggunakan bayangan standar untuk memisahkan lapisan.
+  - **Dilarang** menggunakan *glow* berwarna, *glassmorphism/blur* berlapis, atau garis aksen warna di sisi kiri kartu (*colored left stripe*) hanya sebagai hiasan.
 
 ## 3. PANDUAN KOMPONEN (COMPONENT GUIDELINES)
 - **Tombol (Buttons):**
