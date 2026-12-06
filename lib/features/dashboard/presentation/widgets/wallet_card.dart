@@ -29,17 +29,16 @@ class WalletCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: isNegative ? AppColors.negativeAlertBg : AppColors.cardSurface,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: isNegative ? AppColors.negativeAlertBorder : Colors.grey.shade200,
-              width: isNegative ? 1.5 : 1,
-            ),
+            border: isNegative
+                ? Border.all(color: AppColors.negativeAlertBorder, width: 1.5)
+                : null,
             boxShadow: [
               BoxShadow(
                 color: isNegative
-                    ? AppColors.expense.withAlpha(20)
+                    ? AppColors.expense.withAlpha(18)
                     : Colors.black.withAlpha(10),
-                blurRadius: 8,
-                offset: const Offset(0, 2),
+                blurRadius: 12,
+                offset: const Offset(0, 4),
               ),
             ],
           ),
@@ -54,8 +53,8 @@ class WalletCard extends StatelessWidget {
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
                       color: isNegative
-                          ? AppColors.expense.withAlpha(30)
-                          : const Color(0xFF0F172A).withAlpha(15),
+                          ? AppColors.expense.withAlpha(28)
+                          : AppColors.secondary.withAlpha(15),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
@@ -63,7 +62,7 @@ class WalletCard extends StatelessWidget {
                           ? Icons.warning_amber_rounded
                           : Icons.account_balance_wallet_outlined,
                       size: 18,
-                      color: isNegative ? AppColors.expense : const Color(0xFF0F172A),
+                      color: isNegative ? AppColors.expense : AppColors.secondary,
                     ),
                   ),
                   if (isNegative)
@@ -93,7 +92,7 @@ class WalletCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: isNegative ? AppColors.expenseDark : Colors.grey.shade700,
+                      color: isNegative ? AppColors.negativeAlertText : AppColors.mutedText,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -101,10 +100,12 @@ class WalletCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     CurrencyFormatter.format(wallet.balance),
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: isNegative ? AppColors.expense : const Color(0xFF0F172A),
+                    style: AppTheme.tabularStyle(
+                      TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w700,
+                        color: isNegative ? AppColors.negativeAlertText : AppColors.secondary,
+                      ),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

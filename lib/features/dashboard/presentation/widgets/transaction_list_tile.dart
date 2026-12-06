@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/currency_formatter.dart';
@@ -63,118 +62,124 @@ class TransactionListTile extends StatelessWidget {
         : defaultIcon;
     final isCategoryActive = category?.isActive ?? true;
 
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.grey.shade100),
-      ),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(20),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              // Category Icon container
-              Stack(
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: AppColors.neutral,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Icon(
-                      iconData,
-                      color: category?.colorValue != null
-                          ? Color(category!.colorValue)
-                          : AppColors.secondary,
-                      size: 22,
-                    ),
-                  ),
-                  if (isLocked)
-                    Positioned(
-                      right: 0,
-                      bottom: 0,
-                      child: Container(
-                        padding: const EdgeInsets.all(3),
-                        decoration: const BoxDecoration(
-                          color: Colors.amber,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.lock_rounded,
-                          size: 10,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(width: 14),
-
-              // Title and date/wallet
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 14),
+            child: Row(
+              children: [
+                // Category Icon container
+                Stack(
                   children: [
-                    Text(
-                      categoryName,
-                      style: GoogleFonts.manrope(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: isCategoryActive ? AppColors.secondary : Colors.grey.shade500,
-                        decoration: isCategoryActive ? TextDecoration.none : TextDecoration.lineThrough,
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: AppColors.cardSurface,
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      '${DateFormatter.formatShortDate(transaction.date)} • $walletName',
-                      style: GoogleFonts.hankenGrotesk(
-                        fontSize: 12,
-                        color: Colors.grey.shade500,
-                        fontWeight: FontWeight.w500,
+                      child: Icon(
+                        iconData,
+                        color: category?.colorValue != null
+                            ? Color(category!.colorValue)
+                            : AppColors.secondary,
+                        size: 20,
                       ),
                     ),
+                    if (isLocked)
+                      Positioned(
+                        right: 0,
+                        bottom: 0,
+                        child: Container(
+                          padding: const EdgeInsets.all(3),
+                          decoration: const BoxDecoration(
+                            color: AppColors.accent,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.lock_outline_rounded,
+                            size: 10,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
                   ],
                 ),
-              ),
+                const SizedBox(width: 14),
 
-              // Amount
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    '$prefix${CurrencyFormatter.format(transaction.amount)}',
-                    style: GoogleFonts.manrope(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      color: amountColor,
-                    ),
-                  ),
-                  if (transaction.description != null && transaction.description!.isNotEmpty) ...[
-                    const SizedBox(height: 2),
-                    Text(
-                      transaction.description!,
-                      style: GoogleFonts.hankenGrotesk(
-                        fontSize: 11,
-                        color: Colors.grey.shade500,
+                // Title and date/wallet
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        categoryName,
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                          color: isCategoryActive ? AppColors.secondary : AppColors.mutedText,
+                          decoration: isCategoryActive ? TextDecoration.none : TextDecoration.lineThrough,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      const SizedBox(height: 3),
+                      Text(
+                        '${DateFormatter.formatShortDate(transaction.date)} • $walletName',
+                        style: AppTheme.tabularStyle(
+                          const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.mutedText,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+                // Amount
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      '$prefix${CurrencyFormatter.format(transaction.amount)}',
+                      style: AppTheme.tabularStyle(
+                        TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: amountColor,
+                        ),
+                      ),
                     ),
+                    if (transaction.description != null && transaction.description!.isNotEmpty) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        transaction.description!,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppColors.mutedText,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                   ],
-                ],
-              ),
-            ],
+                ),
+              ],
+            ),
           ),
         ),
-      ),
+        const Divider(
+          height: 1,
+          thickness: 1,
+          color: AppColors.hairlineBorder,
+        ),
+      ],
     );
   }
 }

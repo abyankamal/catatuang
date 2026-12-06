@@ -17,7 +17,7 @@ class DashboardBudgetCard extends ConsumerWidget {
       case BudgetStatus.overbudget:
         return AppColors.expense;
       case BudgetStatus.warning:
-        return const Color(0xFFF59E0B);
+        return AppColors.accent;
       case BudgetStatus.safe:
         return AppColors.income;
     }
@@ -35,13 +35,12 @@ class DashboardBudgetCard extends ConsumerWidget {
             margin: const EdgeInsets.only(bottom: 24),
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.grey.shade200),
+              color: AppColors.cardSurface,
+              borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.02),
-                  blurRadius: 10,
+                  color: Colors.black.withValues(alpha: 0.04),
+                  blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),
               ],
@@ -120,12 +119,12 @@ class DashboardBudgetCard extends ConsumerWidget {
           margin: const EdgeInsets.only(bottom: 24),
           padding: const EdgeInsets.all(18),
           decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
+            color: AppColors.cardSurface,
+            borderRadius: BorderRadius.circular(16),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
-                blurRadius: 10,
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
             ],
