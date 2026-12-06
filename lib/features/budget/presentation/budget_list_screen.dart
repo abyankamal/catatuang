@@ -231,7 +231,15 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
         );
 
     if (mounted) {
-      if (copied > 0) {
+      final controllerState = ref.read(budgetControllerProvider);
+      if (controllerState.hasError) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Gagal: ${controllerState.error}'),
+            backgroundColor: AppColors.expense,
+          ),
+        );
+      } else if (copied > 0) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('Berhasil menyalin $copied anggaran dari bulan ${_monthsIndonesian[prevMonth - 1]}.'),
