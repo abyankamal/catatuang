@@ -207,7 +207,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                 const SizedBox(height: 16),
                 Text(
                   'Ekspor Laporan Keuangan',
-                  style: GoogleFonts.manrope(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
                     color: AppColors.secondary,
@@ -216,7 +216,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                 const SizedBox(height: 4),
                 Text(
                   'Pilih format berkas yang Anda inginkan',
-                  style: GoogleFonts.hankenGrotesk(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 13,
                     color: Colors.grey.shade600,
                   ),
@@ -240,14 +240,14 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                   ),
                   title: Text(
                     'Laporan PDF (Visual & Cetak)',
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.bold,
                       color: AppColors.secondary,
                     ),
                   ),
                   subtitle: Text(
                     'Periode ${_monthsIndonesian[filter.month - 1]} ${filter.year} lengkap dengan tabel dan rekap',
-                    style: GoogleFonts.hankenGrotesk(fontSize: 12),
+                    style: GoogleFonts.plusJakartaSans(fontSize: 12),
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () {
@@ -274,14 +274,14 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                   ),
                   title: Text(
                     'Spreadsheet CSV (Bulan Ini)',
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.bold,
                       color: AppColors.secondary,
                     ),
                   ),
                   subtitle: Text(
                     'Data transaksi bulan ${_monthsIndonesian[filter.month - 1]} ${filter.year} untuk Excel / Sheets',
-                    style: GoogleFonts.hankenGrotesk(fontSize: 12),
+                    style: GoogleFonts.plusJakartaSans(fontSize: 12),
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () {
@@ -308,14 +308,14 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                   ),
                   title: Text(
                     'Spreadsheet CSV (Semua Transaksi)',
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.bold,
                       color: AppColors.secondary,
                     ),
                   ),
                   subtitle: Text(
                     'Seluruh riwayat transaksi (Full Backup) untuk pengolahan spreadsheet',
-                    style: GoogleFonts.hankenGrotesk(fontSize: 12),
+                    style: GoogleFonts.plusJakartaSans(fontSize: 12),
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () {
@@ -344,7 +344,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
         elevation: 0,
         title: Text(
           'Laporan & Grafik',
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.plusJakartaSans(
             color: AppColors.secondary,
             fontWeight: FontWeight.bold,
             fontSize: 20,
@@ -394,7 +394,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                         const SizedBox(width: 8),
                         Text(
                           '${_monthsIndonesian[filter.month - 1]} ${filter.year}',
-                          style: GoogleFonts.outfit(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: AppColors.primary,
@@ -421,7 +421,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                   padding: const EdgeInsets.all(24.0),
                   child: Text(
                     'Terjadi kesalahan: $err',
-                    style: GoogleFonts.outfit(color: AppColors.expense),
+                    style: GoogleFonts.plusJakartaSans(color: AppColors.expense),
                   ),
                 ),
               ),
@@ -488,7 +488,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                           _selectedType == 'EXPENSE'
                               ? 'Pengeluaran per Kategori'
                               : 'Pemasukan per Kategori',
-                          style: GoogleFonts.outfit(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: AppColors.secondary,
@@ -511,7 +511,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                                 _selectedType == 'EXPENSE'
                                     ? 'Tidak ada pengeluaran pada periode ini.'
                                     : 'Tidak ada pemasukan pada periode ini.',
-                                style: GoogleFonts.outfit(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontSize: 14,
                                   color: Colors.grey.shade600,
                                 ),
@@ -532,7 +532,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                           ),
                           label: Text(
                             'Export Laporan PDF (${_monthsIndonesian[filter.month - 1]} ${filter.year})',
-                            style: GoogleFonts.outfit(
+                            style: GoogleFonts.plusJakartaSans(
                               color: AppColors.primary,
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
@@ -590,7 +590,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
             const SizedBox(width: 6),
             Text(
               label,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 14,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                 color: isSelected ? activeColor : Colors.grey.shade600,
@@ -642,7 +642,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
             children: [
               Text(
                 'Sisa Bersih (Net)',
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: Colors.grey.shade600,
@@ -650,7 +650,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
               ),
               Text(
                 _formatCurrency(report.netIncome),
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: report.netIncome >= 0
@@ -675,7 +675,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
             const SizedBox(width: 4),
             Text(
               label,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 12,
                 color: Colors.grey.shade600,
               ),
@@ -685,7 +685,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
         const SizedBox(height: 4),
         Text(
           value,
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 15,
             fontWeight: FontWeight.bold,
             color: color,
@@ -710,7 +710,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
         value: item.totalAmount,
         title: '${item.percentage.toStringAsFixed(0)}%',
         radius: 28,
-        titleStyle: GoogleFonts.outfit(
+        titleStyle: GoogleFonts.plusJakartaSans(
           fontSize: 11,
           fontWeight: FontWeight.bold,
           color: Colors.white,
@@ -721,21 +721,21 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
     final isExpense = type == 'EXPENSE';
 
     return Card(
+      color: AppColors.cardSurface,
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Colors.grey.shade200),
       ),
       child: Padding(
         padding: const EdgeInsets.all(20.0),
         child: Column(
           children: [
             Text(
-              isExpense ? 'Persentase Pengeluaran' : 'Persentase Pemasukan',
-              style: GoogleFonts.outfit(
+              isExpense ? 'Ke mana pengeluaran bulan ini?' : 'Dari mana pemasukan bulan ini?',
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 16,
-                fontWeight: FontWeight.bold,
+                fontWeight: FontWeight.w700,
                 color: AppColors.secondary,
               ),
             ),
@@ -756,21 +756,23 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          isExpense ? 'Total Out' : 'Total In',
-                          style: GoogleFonts.outfit(
+                          isExpense ? 'Total Keluar' : 'Total Masuk',
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 12,
-                            color: Colors.grey.shade600,
+                            color: AppColors.mutedText,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           _formatCurrency(totalAmount),
-                          style: GoogleFonts.outfit(
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold,
-                            color: isExpense
-                                ? AppColors.expense
-                                : AppColors.income,
+                          style: AppTheme.tabularStyle(
+                            GoogleFonts.plusJakartaSans(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: isExpense
+                                  ? AppColors.expense
+                                  : AppColors.income,
+                            ),
                           ),
                         ),
                       ],
@@ -787,11 +789,11 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
 
   Widget _buildCategoryList(List<CategoryExpenseSummary> categories) {
     return Card(
+      color: AppColors.cardSurface,
       elevation: 0,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Colors.grey.shade200),
       ),
       child: ListView.separated(
         shrinkWrap: true,
@@ -830,7 +832,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                           Expanded(
                             child: Text(
                               item.categoryName,
-                              style: GoogleFonts.outfit(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.secondary,
@@ -847,7 +849,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                       children: [
                         Text(
                           _formatCurrency(item.totalAmount),
-                          style: GoogleFonts.outfit(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
                             color: AppColors.secondary,
@@ -865,7 +867,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
                           ),
                           child: Text(
                             '${item.percentage.toStringAsFixed(1)}%',
-                            style: GoogleFonts.outfit(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
                               color: color,
@@ -909,7 +911,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
             const SizedBox(height: 16),
             Text(
               'Belum Ada Data Laporan',
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: AppColors.secondary,
@@ -919,7 +921,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
             Text(
               'Belum ada transaksi pengeluaran atau pemasukan yang dicatat pada periode ini.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.outfit(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 14,
                 color: Colors.grey.shade600,
               ),
