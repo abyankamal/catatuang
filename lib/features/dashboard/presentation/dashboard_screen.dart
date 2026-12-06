@@ -108,15 +108,6 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                             context.push('/wallets/add');
                           }
                         },
-                        onScanTap: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Fitur Pindai Struk akan segera hadir!',
-                              ),
-                            ),
-                          );
-                        },
                       ),
                       loading: () => const SizedBox(
                         height: 220,

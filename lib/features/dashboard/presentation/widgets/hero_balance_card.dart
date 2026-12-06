@@ -11,7 +11,6 @@ class HeroBalanceCard extends StatelessWidget {
   final DateTime? lockedUntil;
   final bool hasWallets;
   final VoidCallback? onAddTap;
-  final VoidCallback? onScanTap;
 
   const HeroBalanceCard({
     super.key,
@@ -21,36 +20,33 @@ class HeroBalanceCard extends StatelessWidget {
     this.lockedUntil,
     this.hasWallets = true,
     this.onAddTap,
-    this.onScanTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final isNegative = totalBalance < 0;
     final formattedBalance = CurrencyFormatter.format(totalBalance);
-    
-    // Split formatted string for styled decimal/thousands if needed
-    String mainPart = formattedBalance;
-    String endPart = '';
-    if (formattedBalance.length > 4) {
-      endPart = formattedBalance.substring(formattedBalance.length - 4);
-      mainPart = formattedBalance.substring(0, formattedBalance.length - 4);
-    }
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(32),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            AppColors.heroGradientStart,
+            AppColors.heroGradientEnd,
+          ],
+        ),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: AppColors.primary.withAlpha(12),
-            blurRadius: 24,
+            color: Colors.black.withAlpha(22),
+            blurRadius: 20,
             offset: const Offset(0, 8),
           ),
         ],
-        border: Border.all(color: Colors.grey.shade100),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,10 +54,10 @@ class HeroBalanceCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
+              const Text(
                 'Total Saldo',
                 style: TextStyle(
-                  color: Colors.grey.shade600,
+                  color: Color(0xFFA3ABA8),
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
@@ -70,21 +66,23 @@ class HeroBalanceCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: Colors.amber.withAlpha(30),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: Colors.amber.withAlpha(80)),
+                    color: AppColors.accent.withAlpha(36),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: AppColors.accent.withAlpha(100)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.lock_rounded, size: 12, color: Colors.amber),
+                      const Icon(Icons.lock_outline_rounded, size: 12, color: Color(0xFFFBBF24)),
                       const SizedBox(width: 4),
                       Text(
                         'Tutup Buku: ${DateFormatter.formatShortDate(lockedUntil!)}',
-                        style: TextStyle(
-                          color: Colors.amber.shade900,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
+                        style: AppTheme.tabularStyle(
+                          const TextStyle(
+                            color: Color(0xFFFDE68A),
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
                     ],
@@ -93,74 +91,56 @@ class HeroBalanceCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          
-          // Big formatted Balance
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: mainPart,
-                  style: TextStyle(
-                    color: isNegative ? AppColors.expense : AppColors.secondary,
-                    fontSize: 32,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,
-                  ),
-                ),
-                if (endPart.isNotEmpty)
-                  TextSpan(
-                    text: endPart,
-                    style: TextStyle(
-                      color: isNegative ? AppColors.expense : AppColors.secondary,
-                      fontSize: 32,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
-                    ),
-                  ),
-              ],
+          Text(
+            formattedBalance,
+            style: AppTheme.tabularStyle(
+              TextStyle(
+                color: isNegative ? const Color(0xFFFCA5A5) : Colors.white,
+                fontSize: 30,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.5,
+              ),
             ),
           ),
           const SizedBox(height: 20),
-
-          // Income and Expense Mini Cards
           Row(
             children: [
               Expanded(
                 child: _buildStatChip(
-                  label: 'PEMASUKAN',
+                  label: 'Pemasukan',
                   amount: monthlyIncome,
-                  color: AppColors.income,
+                  indicatorColor: const Color(0xFF4ADE80),
                   isIncome: true,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: _buildStatChip(
-                  label: 'PENGELUARAN',
+                  label: 'Pengeluaran',
                   amount: monthlyExpense,
-                  color: AppColors.expense,
+                  indicatorColor: const Color(0xFFF87171),
                   isIncome: false,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 20),
-          Divider(color: Colors.grey.shade100, height: 1),
-          const SizedBox(height: 20),
-
-          // Pill Action Button inside the card
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
               onPressed: onAddTap ?? () {},
-              icon: Icon(hasWallets ? Icons.add_rounded : Icons.account_balance_wallet_rounded, size: 18),
-              label: Text(hasWallets ? 'Tambah Transaksi' : 'Buat Dompet Pertama'),
+              icon: Icon(
+                hasWallets ? Icons.add_rounded : Icons.account_balance_wallet_outlined,
+                size: 18,
+              ),
+              label: Text(hasWallets ? 'Catat Transaksi' : 'Buat Dompet Pertama'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
+                minimumSize: const Size(0, 48),
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(30),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 elevation: 0,
               ),
@@ -174,15 +154,14 @@ class HeroBalanceCard extends StatelessWidget {
   Widget _buildStatChip({
     required String label,
     required double amount,
-    required Color color,
+    required Color indicatorColor,
     required bool isIncome,
   }) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: AppColors.neutral,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.grey.shade200.withAlpha(120)),
+        color: Colors.white.withAlpha(14),
+        borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -191,17 +170,16 @@ class HeroBalanceCard extends StatelessWidget {
             children: [
               Icon(
                 isIncome ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
-                size: 12,
-                color: color,
+                size: 13,
+                color: indicatorColor,
               ),
               const SizedBox(width: 4),
               Text(
                 label,
-                style: TextStyle(
-                  color: color,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
+                style: const TextStyle(
+                  color: Color(0xFFC5CBC8),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ],
@@ -209,10 +187,12 @@ class HeroBalanceCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             '${isIncome ? '+' : '-'}${CurrencyFormatter.formatCompact(amount)}',
-            style: const TextStyle(
-              color: AppColors.secondary,
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
+            style: AppTheme.tabularStyle(
+              const TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+              ),
             ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
