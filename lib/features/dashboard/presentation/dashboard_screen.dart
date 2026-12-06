@@ -81,7 +81,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
           },
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 600),
@@ -90,7 +90,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                   children: [
                     // Header: Catat Uang (Left), Notification & Profile (Right)
                     _buildHeader(),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 24),
 
                     // Hero Total Balance Card
                     summaryAsync.when(
@@ -129,7 +129,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
                     // Debt & Receivable Quick Overview Banner
                     _buildDebtQuickBanner(debtSummaryAsync),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 24),
 
                     // Monthly Budget Progress Quick Overview
                     const DashboardBudgetCard(),
@@ -142,7 +142,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       lockedUntil: summaryAsync.valueOrNull?.lockedUntil,
                       hasWallets: hasWallets,
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 24),
 
                     // Expense Focus Section (Fokus Pengeluaran)
                     ExpenseFocusCard(
@@ -151,9 +151,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                       categoryExpenses:
                           expenseFocusAsync.valueOrNull?.categoryExpenses ?? [],
                     ),
-                    const SizedBox(
-                      height: 100,
-                    ), // Extra padding for floating bottom nav
+                    const SizedBox(height: 24),
                   ],
                 ),
               ),
@@ -197,9 +195,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 const Text(
                   'Catat Uang',
                   style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.w900,
-                    color: AppColors.primary,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.secondary,
                     letterSpacing: -0.5,
                   ),
                 ),
@@ -207,9 +205,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 Text(
                   greetingText,
                   style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black87,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.mutedText,
                   ),
                 ),
               ],
@@ -405,20 +403,20 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
 
         return InkWell(
           onTap: () => context.push('/debts'),
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(16),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: hasOverdue ? AppColors.expense.withAlpha(50) : Colors.grey.shade100,
-              ),
+              color: AppColors.cardSurface,
+              borderRadius: BorderRadius.circular(16),
+              border: hasOverdue
+                  ? Border.all(color: AppColors.expense.withAlpha(60))
+                  : null,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withAlpha(4),
-                  blurRadius: 10,
-                  offset: const Offset(0, 2),
+                  color: Colors.black.withAlpha(10),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
