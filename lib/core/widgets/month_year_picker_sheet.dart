@@ -44,7 +44,7 @@ class MonthYearPickerSheet extends StatefulWidget {
       context: context,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
       builder: (_) => MonthYearPickerSheet(
         initialYear: initialYear,
@@ -91,7 +91,7 @@ class _MonthYearPickerSheetState extends State<MonthYearPickerSheet> {
             children: [
               Text(
                 widget.title,
-                style: GoogleFonts.manrope(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                   color: AppColors.secondary,
@@ -105,7 +105,7 @@ class _MonthYearPickerSheetState extends State<MonthYearPickerSheet> {
                   ),
                   Text(
                     _tempYear.toString(),
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: AppColors.primary,
@@ -144,12 +144,12 @@ class _MonthYearPickerSheetState extends State<MonthYearPickerSheet> {
                 child: Container(
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: isSelected ? AppColors.primary : Colors.grey.shade100,
-                    borderRadius: BorderRadius.circular(12),
+                    color: isSelected ? AppColors.primary : AppColors.background,
+                    borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     MonthYearPickerSheet.monthsIndonesian[index],
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 13,
                       fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
                       color: isSelected ? Colors.white : Colors.black87,

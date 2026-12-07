@@ -415,7 +415,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         elevation: 0,
         title: Text(
           isEditMode ? 'Edit Transaksi' : 'Catat Transaksi',
-          style: GoogleFonts.manrope(
+          style: GoogleFonts.plusJakartaSans(
             fontWeight: FontWeight.bold,
             color: AppColors.secondary,
           ),
@@ -451,18 +451,18 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                       controller: _amountController,
                       keyboardType: TextInputType.number,
                       inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                      style: GoogleFonts.jetBrainsMono(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
                         color: _themeColor,
                       ),
                       decoration: InputDecoration(
                         hintText: '0',
-                        hintStyle: GoogleFonts.jetBrainsMono(
+                        hintStyle: GoogleFonts.plusJakartaSans(
                           color: Colors.grey.shade300,
                         ),
                         prefixText: 'Rp ',
-                        prefixStyle: GoogleFonts.jetBrainsMono(
+                        prefixStyle: GoogleFonts.plusJakartaSans(
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                           color: _themeColor,
@@ -540,14 +540,14 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                                         const SizedBox(width: 12),
                                         Text(
                                           w.name,
-                                          style: GoogleFonts.hankenGrotesk(
+                                          style: GoogleFonts.plusJakartaSans(
                                             fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                         const Spacer(),
                                         Text(
                                           CurrencyFormatter.format(w.balance),
-                                          style: GoogleFonts.jetBrainsMono(
+                                          style: GoogleFonts.plusJakartaSans(
                                             fontSize: 12,
                                             color: Colors.grey.shade600,
                                           ),
@@ -585,7 +585,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                             ),
                             label: Text(
                               '+ Tambah Kategori',
-                              style: GoogleFonts.hankenGrotesk(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.primary,
@@ -613,7 +613,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                                   label: Text(cat.name),
                                   selected: isSelected,
                                   selectedColor: AppColors.primary,
-                                  labelStyle: GoogleFonts.hankenGrotesk(
+                                  labelStyle: GoogleFonts.plusJakartaSans(
                                     color: isSelected
                                         ? Colors.white
                                         : AppColors.secondary,
@@ -682,7 +682,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                                   Expanded(
                                     child: Text(
                                       '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
-                                      style: GoogleFonts.hankenGrotesk(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w600,
                                         color: AppColors.secondary,
@@ -720,7 +720,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                                   const SizedBox(width: 6),
                                   Text(
                                     '${_selectedDate.hour.toString().padLeft(2, '0')}:${_selectedDate.minute.toString().padLeft(2, '0')}',
-                                    style: GoogleFonts.hankenGrotesk(
+                                    style: GoogleFonts.plusJakartaSans(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.secondary,
@@ -744,7 +744,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                         hintText: isTransfer
                             ? 'Contoh: Top up e-wallet / Bayar tagihan'
                             : 'Contoh: Makan siang Nasi Padang',
-                        hintStyle: GoogleFonts.hankenGrotesk(
+                        hintStyle: GoogleFonts.plusJakartaSans(
                           color: Colors.grey.shade400,
                         ),
                         prefixIcon: Icon(
@@ -835,7 +835,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                           : (isTransfer
                               ? 'Transfer Sekarang'
                               : 'Simpan Transaksi'),
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -906,14 +906,14 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                           const SizedBox(width: 10),
                           Text(
                             w.name,
-                            style: GoogleFonts.hankenGrotesk(
+                            style: GoogleFonts.plusJakartaSans(
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           const Spacer(),
                           Text(
                             CurrencyFormatter.format(w.balance),
-                            style: GoogleFonts.jetBrainsMono(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 12,
                               color: Colors.grey.shade600,
                             ),
@@ -974,7 +974,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                             isSameAsSource
                                 ? '${w.name} (Dompet Sumber)'
                                 : w.name,
-                            style: GoogleFonts.hankenGrotesk(
+                            style: GoogleFonts.plusJakartaSans(
                               fontWeight: FontWeight.w600,
                               color: isSameAsSource
                                   ? Colors.grey
@@ -984,7 +984,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                           const Spacer(),
                           Text(
                             CurrencyFormatter.format(w.balance),
-                            style: GoogleFonts.jetBrainsMono(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 12,
                               color: Colors.grey.shade600,
                             ),
@@ -1020,7 +1020,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
             Flexible(
               child: Text(
                 'Dipotong dari dompet sumber',
-                style: GoogleFonts.hankenGrotesk(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 11,
                   color: Colors.grey.shade500,
                 ),
@@ -1034,16 +1034,16 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
           controller: _adminFeeController,
           keyboardType: TextInputType.number,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          style: GoogleFonts.jetBrainsMono(
+          style: GoogleFonts.plusJakartaSans(
             fontSize: 16,
             fontWeight: FontWeight.w600,
             color: AppColors.secondary,
           ),
           decoration: InputDecoration(
             hintText: '0',
-            hintStyle: GoogleFonts.jetBrainsMono(color: Colors.grey.shade400),
+            hintStyle: GoogleFonts.plusJakartaSans(color: Colors.grey.shade400),
             prefixText: 'Rp ',
-            prefixStyle: GoogleFonts.jetBrainsMono(
+            prefixStyle: GoogleFonts.plusJakartaSans(
               fontSize: 16,
               fontWeight: FontWeight.w600,
               color: AppColors.secondary,
@@ -1088,7 +1088,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                 child: Center(
                   child: Text(
                     'Pengeluaran',
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
                       color: _selectedType == 'EXPENSE'
@@ -1119,7 +1119,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                 child: Center(
                   child: Text(
                     'Pemasukan',
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
                       color: _selectedType == 'INCOME'
@@ -1150,7 +1150,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                 child: Center(
                   child: Text(
                     'Transfer',
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.bold,
                       fontSize: 13,
                       color: _selectedType == 'TRANSFER'
@@ -1170,7 +1170,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   Widget _buildLabel(String text) {
     return Text(
       text,
-      style: GoogleFonts.hankenGrotesk(
+      style: GoogleFonts.plusJakartaSans(
         fontSize: 14,
         fontWeight: FontWeight.w600,
         color: AppColors.secondary,
@@ -1205,7 +1205,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                 children: [
                   Text(
                     'Tambah Kategori (${isIncome ? 'Pemasukan' : 'Pengeluaran'})',
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppColors.secondary,
@@ -1225,7 +1225,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                   hintText: isIncome
                       ? 'Contoh: Cashback, Dividen, Sampingan'
                       : 'Contoh: Olahraga, Hiburan, Kopi',
-                  hintStyle: GoogleFonts.hankenGrotesk(
+                  hintStyle: GoogleFonts.plusJakartaSans(
                     color: Colors.grey.shade400,
                   ),
                   filled: true,
@@ -1279,7 +1279,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                   },
                   child: Text(
                     'Simpan Kategori Baru',
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.bold,
                       fontSize: 15,
                     ),
