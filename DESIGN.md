@@ -1,93 +1,163 @@
-# UI/UX DESIGN SYSTEM & INTERACTION GUIDELINES
+---
+name: CatatUang
+description: Aplikasi pencatat keuangan pribadi offline-first dengan gaya Modern Ledger yang hangat, tegas, dan mudah dipindai.
+colors:
+  primary: "#0D6E52"
+  secondary: "#141817"
+  accent: "#D97706"
+  warm-paper: "#F6F5F1"
+  surface: "#FFFFFF"
+  hairline: "#E5E4DE"
+  muted-text: "#5C6360"
+  secondary-btn: "#EAE8E1"
+  hero-start: "#1D2220"
+  hero-end: "#121615"
+  income: "#15803D"
+  income-light: "#DCFCE7"
+  expense: "#B91C1C"
+  expense-light: "#FEE2E2"
+  transfer: "#1D4ED8"
+  transfer-light: "#DBEAFE"
+  negative-bg: "#FEF2F2"
+  negative-border: "#FECACA"
+  negative-text: "#991B1B"
+typography:
+  display:
+    fontFamily: "Plus Jakarta Sans"
+    fontSize: "30px"
+    fontWeight: 700
+    letterSpacing: "-0.02em"
+    fontFeature: "tnum"
+  headline:
+    fontFamily: "Plus Jakarta Sans"
+    fontSize: "20px"
+    fontWeight: 700
+  title:
+    fontFamily: "Plus Jakarta Sans"
+    fontSize: "16px"
+    fontWeight: 600
+  body:
+    fontFamily: "Plus Jakarta Sans"
+    fontSize: "14px"
+    fontWeight: 400
+  label:
+    fontFamily: "Plus Jakarta Sans"
+    fontSize: "12px"
+    fontWeight: 500
+    fontFeature: "tnum"
+rounded:
+  chip: "10px"
+  control: "14px"
+  card: "16px"
+  hero: "20px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "16px"
+  lg: "24px"
+  xl: "32px"
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.control}"
+    height: "48px"
+    padding: "14px 24px"
+  button-secondary:
+    backgroundColor: "{colors.secondary-btn}"
+    textColor: "{colors.secondary}"
+    rounded: "{rounded.control}"
+    height: "48px"
+    padding: "14px 24px"
+  hero-card:
+    backgroundColor: "{colors.hero-start}"
+    textColor: "{colors.surface}"
+    rounded: "{rounded.hero}"
+    padding: "24px"
+  card-summary:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.secondary}"
+    rounded: "{rounded.card}"
+    padding: "16px"
+  chip-filter:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.secondary}"
+    rounded: "{rounded.chip}"
+---
 
-> **Tujuan Dokumen:** Dokumen ini merupakan acuan utama (knowledge base) untuk AI agent dan developer yang mengatur standarisasi antarmuka pengguna (UI), pengalaman pengguna (UX), dan sistem desain aplikasi **catatuang**. Patuhi aturan ini agar tampilan konsisten, berkarakter, bebas dari pola generik, dan memberikan umpan balik yang jelas.
+# CatatUang Design System
 
-## 0. ARAH DESAIN & DIALS (ANTI-SLOP DIRECTION)
-- **Design Read:** Aplikasi keuangan pribadi offline-first untuk pengguna harian di Indonesia, dengan gaya *Modern Ledger* yang tegas, mudah dipindai, dan kontras.
-- **Dial:** `ENERGY 2 / RHYTHM 2 / MOTION 1`
-  - **ENERGY 2 (Balanced & Kontras):** Kartu ringkasan utama tampil tegas dengan permukaan gelap berdimensi (`#1D2220` ke `#121615`) di atas latar kertas hangat (`#F6F5F1`), sementara daftar transaksi duduk lapang tanpa banyak kotak pembungkus.
-  - **RHYTHM 2 (Konsisten dengan Variasi Terarah):** Struktur layar mengikuti hierarki keputusan pengguna (ringkasan utama -> aksi/progres -> daftar kronologis), bukan grid kartu yang seragam.
-  - **MOTION 1 (Fungsional Saja):** Tidak ada animasi loop, pulse, atau dekorasi mengambang. Transisi hanya dipakai untuk umpan balik interaksi (buka/tutup `ModalBottomSheet`, perubahan progress bar, dan loading tombol).
-- **Focal Point:** Setiap layar hanya memiliki **1 titik fokus utama** (misal: di Dashboard adalah Kartu Saldo Utama; di Transaksi adalah daftar kronologis dengan filter aktif).
-- **Identity Motif:** Estetika buku kas modern (*Modern Ledger*): latar kertas hangat, kartu datar ber-border tipis tanpa bayangan berlebihan, dan angka nominal sejajar vertikal (`tabular-nums`).
+## Overview
+**CatatUang** mengadopsi bahasa visual **Modern Ledger**: tampilan buku kas digital yang hangat, tegas, dan berfokus pada keterbacaan angka. Sistem ini menghindari pola generik AI (gradien ungu-biru, *glassmorphism* berlapis, dan kotak-kotak kaku) dan menggantinya dengan kontras yang terukur (`ENERGY 2 / RHYTHM 2 / MOTION 1`).
 
-## 1. TEMA & IDENTITAS VISUAL (COLOR & TYPOGRAPHY)
-- **Color Palette (Maksimal 2 Core + 1 Accent + Semantic):**
-  - **Background (Neutral Base):** `#F6F5F1` (Kertas hangat, mengurangi silau putih murni dan membedakan latar dari kartu).
-  - **Surface (Card / Sheet):** `#FFFFFF` dengan border `1px` `#E5E4DE` (Memberi batas tegas tanpa bergantung pada bayangan tebal).
-  - **Core 1 (Ink / Primary Surface):** `#141817` (Teks judul utama dan latar kartu saldo hero untuk kontras kuat `ENERGY 2`).
-  - **Core 2 (Brand Identity):** `#0D6E52` (Hijau zamrud gelap: identitas brand keuangan yang tenang, dipakai untuk FAB, tombol CTA utama, dan indikator tab aktif).
-  - **Accent (1 Momen Khusus):** `#D97706` (Amber hangat: **hanya** digunakan untuk penanda sorotan khusus seperti progres mendekati target atau status peringatan ringan, tidak boleh disebar ke semua tombol/ikon).
-  - **Muted Text:** `#5C6360` (Untuk label sekunder, tanggal, dan deskripsi; rasio kontras terjaga di atas `#FFFFFF` dan `#F6F5F1` minimal `4.5:1`).
-  - **Semantic Colors (Khusus Status Transaksi, Bukan Dekorasi):**
-    - **Income (Pemasukan):** `#15803D` (Hijau tegas, kontras >= `4.5:1`).
-    - **Expense (Pengeluaran):** `#B91C1C` (Merah tegas, kontras >= `4.5:1`).
-    - **Transfer:** `#1D4ED8` (Biru tegas, terpisah dari warna Brand `#0D6E52` agar perpindahan dana mudah dibedakan).
-    - **Negative Balance Card:** Latar `#FEF2F2`, border `1px` `#FECACA`, teks `#991B1B` (Menjamin keterbacaan WCAG AA di atas latar tint merah).
-- **Typography:**
-  - **Font Tunggal:** `Plus Jakarta Sans` via `google_fonts` (Dipilih karena keterbacaan tinggi untuk teks bahasa Indonesia dan dukungan bobot yang tegas untuk hierarki angka).
-  - **Hierarki Ukuran & Bobot:**
-    - Saldo Utama / Hero: `28sp - 32sp`, `FontWeight.w700` / `w800`.
-    - Judul Bagian: `16sp - 18sp`, `FontWeight.w700`.
-    - Isi / Nama Kategori: `14sp - 15sp`, `FontWeight.w500`.
-    - Metadata / Tanggal: `12sp`, `FontWeight.w400` dengan warna `#5C6360`.
-  - **Angka Tabular (Wajib):** Semua nominal uang dan tanggal wajib mengaktifkan `FontFeature.tabularFigures()` agar kolom angka sejajar vertikal dan tidak bergeser saat mengetik.
-  - **Format Nominal:** Wajib menggunakan pemisah ribuan titik (contoh: `Rp 1.500.000`).
+- **Focal Point:** Setiap layar hanya memiliki satu titik fokus utama (misalnya *Hero Balance Card* gelap di Beranda, atau *Donut Chart* dengan judul pertanyaan di Statistik).
+- **Identity Motif:** Latar kertas hangat (`#F6F5F1`), angka nominal sejajar vertikal (`tabular-nums`), dan daftar transaksi terbuka tanpa kotak pembungkus kaku.
+- **Sumber Token Kode:** [app_theme.dart](file:///Users/muhammadabyankamal/proyek/catatuang/lib/core/theme/app_theme.dart).
 
-## 2. SISTEM TATA LETAK, ELEVASI & SPASI (LAYOUT & SPACING)
-- **Aturan Kelipatan 8 (8pt Grid System):** Semua padding, margin, dan jarak antar elemen menggunakan kelipatan 8 (`8, 16, 24, 32`), dengan pengecualian `12px` untuk jarak antar item daftar yang rapat.
-  - Padding horizontal standar layar: `16px`.
-  - Jarak antar bagian berbeda: `24px` (lebih renggang dari jarak antar item `8px - 12px` untuk menciptakan ritme visual).
-- **Border Radius (Konsisten & Tidak Serba Pill):**
-  - **Hero Card:** `20px` (Memberi kesan kartu fisik yang lebih lembut dan berwibawa).
-  - **Card & ModalBottomSheet:** `16px`.
-  - **Button & Input Field:** `14px` (Ramah disentuh, namun tetap konsisten kotak-membulat dan tidak serba kapsul/pill).
-  - **Badge / Filter Chip:** `10px` (atau kapsul hanya untuk status chip kecil yang butuh pembeda jelas dari tombol).
-- **Elevation & Shadow (Hierarki Berdimensi Tanpa Slop):**
-  - **Hero Card:** Boleh menggunakan gradasi tonal satu warna yang halus (`#1D2220` ke `#121615`) dan bayangan netral lembut (`opacity 8-10%`, `blur 20`, `offset Y: 8`) agar terasa terangkat sebagai titik fokus utama.
-  - **Kartu Ringkasan (Target / Chart):** Gunakan permukaan `#FFFFFF` dengan bayangan netral sangat halus (`opacity 4%`, `blur 12`) tanpa perlu border `1px` di sekelilingnya, sehingga tidak terasa seperti kotak form yang kaku.
-  - **Daftar Transaksi:** Tidak perlu dibungkus kotak ber-border; biarkan item duduk langsung di atas latar `#F6F5F1` (atau permukaan putih tanpa border) dengan garis pemisah tipis `#E5E4DE` antar baris agar layar terasa lega.
-  - **Elemen Melayang:** `FloatingActionButton` dan `ModalBottomSheet` tetap menggunakan bayangan standar untuk memisahkan lapisan.
-  - **Dilarang** menggunakan *glow* berwarna, *glassmorphism/blur* berlapis, atau garis aksen warna di sisi kiri kartu (*colored left stripe*) hanya sebagai hiasan.
+## Colors
+Palet dibatasi pada **2 warna inti**, **1 warna aksen sorotan**, **netral kertas hangat**, dan **warna semantik transaksi** yang memenuhi kontras WCAG AA (`>= 4.5:1`).
 
-## 3. PANDUAN KOMPONEN (COMPONENT GUIDELINES)
-- **Tombol (Buttons):**
-  - **Primary:** Latar solid `#0D6E52`, teks `#FFFFFF`, radius `12px`, tinggi minimal `48px` (memenuhi target sentuh >= `44px`).
-  - **Secondary:** Latar `#EAE8E1`, teks `#141817`, radius `12px`.
-  - **Inverted (Di atas kartu gelap):** Latar `#FFFFFF`, teks `#141817`, radius `12px`.
-  - **Outlined:** Latar transparan, border `1.5px` `#141817` atau `#0D6E52`, radius `12px`.
-  - Hindari menaruh ikon panah (`->`) di setiap tombol; gunakan ikon hanya jika memang memperjelas aksi (misal `+ Catat`).
-- **Progress Bar (Savings Goal):**
-  - Wajib digunakan pada fitur *Tujuan Tabungan (Savings Goal)*.
-  - Gunakan warna Brand `#0D6E52` di atas track `#E5E4DE`, dan gunakan warna Accent `#D97706` hanya jika target hampir tercapai atau melewati tenggat sebagai sinyal visual.
-- **Input Transaksi (Form):**
-  - Gunakan `ModalBottomSheet` yang dapat digeser (*scrollable*) dari bawah untuk input transaksi baru, alih-alih berpindah ke halaman (`Route`) baru, guna menjaga konteks layar dan kenyamanan satu tangan.
-  - Input nominal wajib menggunakan *auto-formatting* ribuan secara *real-time* saat pengguna mengetik.
-- **Kartu / Baris Transaksi (Transaction Item):**
-  - Komponen wajib memuat: Ikon Kategori (relevan dengan kategori), Nama Kategori, Tanggal, dan Nominal (`tabular-nums`).
-  - Nominal wajib menggunakan warna semantik (`#15803D` Pemasukan, `#B91C1C` Pengeluaran, `#1D4ED8` Transfer).
-- **Indikator "Tutup Buku" (Locked Period):**
-  - Transaksi pada periode terkunci wajib menampilkan ikon Gembok (`Icons.lock_outline`) kecil yang jelas di sudut item.
-  - Jika pengguna menggeser (*swipe*) atau menekan transaksi terkunci untuk menghapus/mengedit, sistem wajib menolak aksi dan menampilkan `SnackBar` peringatan berbahasa Indonesia.
-- **Kategori & Kantong Tidak Aktif (Soft Deleted):**
-  - Entitas dengan `isActive == false` tidak boleh muncul di pilihan dropdown form input.
-  - Di halaman Riwayat, entitas tetap dirender dengan teks diredam (`#5C6360`) atau penanda arsip agar pengguna tahu itu adalah data historis.
+| Peran | Token | Hex | Kegunaan |
+|---|---|---|---|
+| **Core 1 (Ink)** | `secondary` | `#141817` | Teks judul utama, angka saldo, dan dasar kartu hero |
+| **Core 2 (Brand)** | `primary` | `#0D6E52` | Tombol CTA utama, tab navigasi aktif, dan indikator fokus |
+| **Accent (1 Momen)** | `accent` | `#D97706` | Penanda sorotan khusus (progres >= 75%, lencana *Tutup Buku*, batas anggaran) |
+| **Background** | `warm-paper` | `#F6F5F1` | Latar kanvas utama aplikasi |
+| **Surface** | `surface` | `#FFFFFF` | Permukaan kartu ringkasan, *ModalBottomSheet*, dan *Docked Bottom Bar* |
+| **Hairline / Muted** | `hairline` / `muted-text` | `#E5E4DE` / `#5C6360` | Garis pemisah tipis `1px` dan teks metadata/tanggal |
+| **Semantic Income** | `income` | `#15803D` | Nominal pemasukan |
+| **Semantic Expense** | `expense` | `#B91C1C` | Nominal pengeluaran & peringatan error |
+| **Semantic Transfer** | `transfer` | `#1D4ED8` | Perpindahan dana antar dompet/tabungan (terpisah dari warna Brand) |
+| **Negative Balance** | `negative-bg` / `negative-text` | `#FEF2F2` / `#991B1B` | Kartu dompet bersaldo negatif dengan border `#FECACA` |
 
-## 4. PENANGANAN STATE & UMPAN BALIK (STATE & FEEDBACK UX)
-- **Empty States (Keadaan Kosong):**
-  - DILARANG menampilkan layar kosong tanpa penjelasan. Selalu sertakan penyebab dan 1 aksi berikutnya yang jelas. Contoh: *"Belum ada pengeluaran bulan ini. Ketuk tombol + untuk mencatat."*
-- **Loading States:**
-  - Patuhi aturan `skipLoadingOnReload: true` pada `AsyncValue` Riverpod agar UI tidak berkedip saat data dihitung ulang di `Isolate`.
-  - DILARANG menggunakan *full-screen loading spinner* saat me-refresh data setelah menambah/menghapus transaksi.
-  - Saat tombol "Simpan" ditekan, ubah teks tombol menjadi `CircularProgressIndicator` kecil di dalam tombol untuk mencegah *double-submit*.
-- **Error States:**
-  - Tangkap exception logika bisnis dari Repository (misal `LockedPeriodException`) dan tampilkan melalui `ScaffoldMessenger.showSnackBar()` dengan pesan ringkas, jelas, dan berbahasa Indonesia.
+## Typography
+Aplikasi menggunakan satu keluarga font terpadu, **`Plus Jakarta Sans`** via `google_fonts`, untuk menjaga konsistensi dan efisiensi rendering di perangkat mobile.
 
-## 5. NAVIGASI & FOKUS LAYAR (ROUTING & SCREEN JOBS)
-- Gunakan paket `GoRouter` untuk manajemen rute.
-- **Main Layout:** Gunakan **Docked Bottom Navigation Bar** (`#FFFFFF`, border atas `1px` `#E5E4DE`, tanpa efek mengambang/pill) agar tidak bertabrakan ruang dengan FAB dan menjaga kestabilan pijakan layar.
-- **4 Tab Utama & Fokus Keputusan Masing-Masing:**
-  1. **Dashboard:** Fokus menjawab *"Berapa total saldo bersih dan arus kas bulan ini?"* melalui 1 Kartu Saldo Utama (`#141817`), ringkasan kantong/target aktif, dan 5 transaksi terakhir.
-  2. **Transaksi:** Daftar riwayat kronologis lengkap dengan filter (Bulan / Jenis / Kantong) untuk menelusuri dan mengedit catatan.
-  3. **Laporan:** Rendering agregasi Chart (menggunakan *Isolate*). Setiap chart wajib memiliki judul yang menjawab pertanyaan spesifik (misal: *"Distribusi Pengeluaran Bulan Ini"*), dengan kontras antar segmen minimal `3:1`.
-  4. **Pengaturan:** Manajemen entitas (Kantong, Kategori), fitur Tutup Buku, dan (kelak) Sinkronisasi. Fitur yang belum tersedia tidak boleh ditampilkan sebagai tombol mati.
+- **Display / Saldo Utama:** `30px`, `FontWeight.w700`, `letterSpacing: -0.5`, wajib `FontFeature.tabularFigures()`.
+- **Headline & Judul Bagian:** `20px–24px` (`w700`) dan `16px–18px` (`w600/w700`).
+- **Body & Daftar:** `14px–15px` (`w400/w500`) dalam format *sentence case* (hindari label huruf kapital penuh dengan *tracking* lebar).
+- **Metadata & Tanggal:** `12px` (`w400`), warna `#5C6360`.
+- **Angka Tabular:** Seluruh nominal Rupiah (format pemisah ribuan titik: `Rp 1.500.000`) dan tanggal wajib menggunakan `AppTheme.tabularStyle()` agar kolom angka sejajar vertikal.
+
+## Layout
+- **8pt Grid System:** Seluruh spasi menggunakan kelipatan 8 (`8px`, `16px`, `24px`, `32px`), dengan `12px` sebagai pengecualian untuk celah antar elemen yang rapat.
+- **Page Margin & Rhythm:** Padding horizontal standar layar `16px`; jarak antar bagian yang berbeda `24px` untuk memberi ruang bernapas.
+- **Docked Bottom Navigation Bar:** Latar `#FFFFFF`, `elevation: 0`, border atas `1px #E5E4DE`, dengan 4 tab berfokus tugas:
+  1. **Beranda (`/dashboard`):** Menjawab posisi saldo bersih dan arus kas bulan berjalan melalui *Hero Balance Card*, ringkasan anggaran/utang, dan 3 aktivitas terbaru.
+  2. **Riwayat (`/transactions`):** Daftar kronologis bergaya buku kas dengan filter bulan, jenis transaksi, dan pencarian global.
+  3. **Statistik (`/reports`):** Chart agregasi (via `Isolate`) dengan judul berbentuk pertanyaan spesifik (*"Ke mana pengeluaran bulan ini?"*) dan rincian kategori berperingkat.
+  4. **Target (`/goals`):** Daftar *Savings Goal* dengan progress bar dan aksi menabung/penarikan.
+
+## Elevation & Depth
+Sistem kedalaman menghindari *box-in-box* (terlalu banyak kotak ber-border) dan memakai hierarki permukaan yang lembut:
+
+- **Hero Card:** Menggunakan gradasi tonal gelap satu warna (`#1D2220` -> `#121615`) dan bayangan netral lembut (`Colors.black` opacity `8–10%`, `blur 20`, `offset Y: 8`) agar berdiri sebagai titik fokus utama.
+- **Kartu Ringkasan (Anggaran, Utang, Chart, Target):** Permukaan `#FFFFFF` dengan bayangan netral sangat halus (`opacity 4%`, `blur 12`, `offset Y: 4`) tanpa border `1px` di sekelilingnya.
+- **Daftar Transaksi (Open Ledger):** Baris transaksi duduk langsung di atas latar `#F6F5F1` (atau kartu tanpa border) dengan garis pemisah tipis `1px #E5E4DE` antar baris.
+- **Lapisan Melayang:** Hanya `ModalBottomSheet` dan dialog konfirmasi yang membawa elevasi lapisan atas.
+
+## Shapes
+Geometri komponen dibuat ramah disentuh namun tetap memiliki pembeda fungsi yang jelas (tidak serba kapsul/pill):
+
+- **Hero Card:** `20px`
+- **Card & ModalBottomSheet:** `16px`
+- **Button & Input Field:** `14px` (tinggi minimal tombol `48px` untuk memenuhi target sentuh `>= 44px`)
+- **Filter Chip & Status Badge:** `10px`
+
+## Components
+- **Tombol (Buttons):** Primary (`#0D6E52`, teks putih), Secondary (`#EAE8E1`, teks `#141817`), Outlined (`1.5px #141817` atau `#0D6E52`). Saat proses simpan berjalan, tampilkan `CircularProgressIndicator` kecil di dalam tombol untuk mencegah *double-submit*.
+- **Transaction Row (`TransactionListTile`):** Menampilkan ikon kategori (`44x44px`, radius `12px`), nama kategori, tanggal & dompet, serta nominal rata kanan berwarna semantik.
+  - **Indikator Tutup Buku:** Transaksi pada periode terkunci menampilkan lencana gembok `#D97706`; upaya edit/hapus ditolak dengan `SnackBar` peringatan berbahasa Indonesia.
+  - **Soft Delete (`isActive == false`):** Entitas tidak aktif disembunyikan dari dropdown input, namun tetap dirender di Riwayat dengan warna diredam (`#5C6360`) dan teks dicoret.
+- **Input Transaksi:** Menggunakan `ModalBottomSheet` / form satu tangan dengan pemisah ribuan otomatis secara *real-time*.
+- **State Handling:**
+  - *Empty State:* Wajib menjelaskan kondisi dan 1 aksi berikutnya dalam Bahasa Indonesia.
+  - *Loading State:* Wajib memakai `skipLoadingOnReload: true` pada `AsyncValue` Riverpod tanpa *full-screen spinner* saat me-refresh data.
+  - *Error State:* Tangkap exception dari Repository (seperti `LockedPeriodException`) dan tampilkan melalui `ScaffoldMessenger.showSnackBar()`.
+
+## Do's and Don'ts
+- **Do:** Gunakan `AppColors` dan `AppTheme.tabularStyle()` dari [app_theme.dart](file:///Users/muhammadabyankamal/proyek/catatuang/lib/core/theme/app_theme.dart) di setiap widget baru.
+- **Do:** Gunakan kalimat Bahasa Indonesia yang ringkas, jelas, dan *sentence case* untuk seluruh label UI dan pesan error.
+- **Don't:** Jangan gunakan gradien ungu-biru (`#5D5CFF`), *glow* berwarna, *glassmorphism*, label kapital penuh dengan *tracking* lebar, atau emoji dekoratif di dalam UI.
+- **Don't:** Jangan tampilkan kontrol mati atau tombol placeholder *"segera hadir"* di layar produksi.
+- **Don't:** Jangan bungkus daftar transaksi di dalam banyak lapis kartu ber-border.

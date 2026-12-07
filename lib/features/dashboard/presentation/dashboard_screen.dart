@@ -219,9 +219,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
         // Search Icon
         IconButton(
           onPressed: () => context.push('/search'),
-          icon: Icon(
+          icon: const Icon(
             Icons.search_rounded,
-            color: Colors.grey.shade700,
+            color: AppColors.secondary,
             size: 24,
           ),
           tooltip: 'Pencarian Global',
@@ -240,7 +240,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     unreadCount > 0
                         ? Icons.notifications_active_rounded
                         : Icons.notifications_none_rounded,
-                    color: unreadCount > 0 ? AppColors.primary : Colors.grey.shade700,
+                    color: unreadCount > 0 ? AppColors.primary : AppColors.secondary,
                     size: 24,
                   ),
                   tooltip: 'Pusat Pengingat',
@@ -338,17 +338,11 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
               ),
             ),
             TextButton(
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Daftar riwayat lengkap ada di Tab Riwayat.'),
-                  ),
-                );
-              },
-              child: Text(
+              onPressed: () => context.go('/transactions'),
+              child: const Text(
                 'Lihat Semua',
                 style: TextStyle(
-                  color: AppColors.primary.withAlpha(200),
+                  color: AppColors.primary,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -474,10 +468,12 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                         hasActiveDebts
                             ? 'Utang: ${CurrencyFormatter.format(summary.remainingPayable)} • Piutang: ${CurrencyFormatter.format(summary.remainingReceivable)}'
                             : 'Kelola catatan pinjaman & hak tagihan Anda',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Colors.grey.shade600,
-                          fontWeight: FontWeight.w500,
+                        style: AppTheme.tabularStyle(
+                          const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.mutedText,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -487,7 +483,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 ),
                 const Icon(
                   Icons.chevron_right_rounded,
-                  color: Colors.grey,
+                  color: AppColors.mutedText,
                   size: 20,
                 ),
               ],
@@ -504,22 +500,28 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.grey.shade100),
+        color: AppColors.cardSurface,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withAlpha(10),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         children: [
           Container(
             padding: const EdgeInsets.all(16),
             decoration: const BoxDecoration(
-              color: AppColors.neutral,
+              color: AppColors.background,
               shape: BoxShape.circle,
             ),
-            child: Icon(
+            child: const Icon(
               Icons.receipt_long_outlined,
-              size: 36,
-              color: Colors.grey.shade400,
+              size: 32,
+              color: AppColors.mutedText,
             ),
           ),
           const SizedBox(height: 16),
@@ -529,19 +531,19 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 : 'Kamu Belum Punya Dompet',
             style: const TextStyle(
               fontSize: 16,
-              fontWeight: FontWeight.bold,
+              fontWeight: FontWeight.w700,
               color: AppColors.secondary,
             ),
           ),
           const SizedBox(height: 6),
           Text(
             hasWallets
-                ? 'Belum ada pengeluaran atau pemasukan bulan ini.\nKetuk tombol + Tambah di atas untuk mencatat.'
+                ? 'Belum ada pengeluaran atau pemasukan bulan ini.\nKetuk Catat Transaksi di atas untuk mulai mencatat.'
                 : 'Silakan buat dompet pertama kamu untuk mulai mencatat arus kas.',
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 13,
-              color: Colors.grey.shade600,
+              color: AppColors.mutedText,
               height: 1.4,
             ),
           ),

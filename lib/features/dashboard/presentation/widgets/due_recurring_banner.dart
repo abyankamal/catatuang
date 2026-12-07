@@ -65,7 +65,7 @@ class _DueRecurringCard extends ConsumerWidget {
     final isTransfer = recurring.type == 'TRANSFER';
 
     final badgeText = overdue ? 'TERLEWAT' : 'HARI INI';
-    final badgeColor = overdue ? AppColors.expense : const Color(0xFFEA580C);
+    final badgeColor = overdue ? AppColors.expense : AppColors.accent;
 
     final title = recurring.description?.isNotEmpty == true
         ? recurring.description!
@@ -74,17 +74,17 @@ class _DueRecurringCard extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        color: AppColors.cardSurface,
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: overdue ? AppColors.expense.withValues(alpha: 0.3) : const Color(0xFFEA580C).withValues(alpha: 0.25),
+          color: overdue ? AppColors.expense.withValues(alpha: 0.35) : AppColors.accent.withValues(alpha: 0.35),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 10,
-            offset: const Offset(0, 3),
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
@@ -105,7 +105,7 @@ class _DueRecurringCard extends ConsumerWidget {
                     ),
                     child: Text(
                       badgeText,
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 10,
                         fontWeight: FontWeight.w800,
                         color: badgeColor,
@@ -115,7 +115,7 @@ class _DueRecurringCard extends ConsumerWidget {
                   const SizedBox(width: 8),
                   Text(
                     'Jadwal Rutin Jatuh Tempo',
-                    style: GoogleFonts.manrope(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                       color: Colors.grey.shade600,
@@ -125,7 +125,7 @@ class _DueRecurringCard extends ConsumerWidget {
               ),
               Text(
                 DateFormatter.formatFullDate(recurring.nextDueDate),
-                style: GoogleFonts.hankenGrotesk(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 11,
                   color: Colors.grey.shade500,
                 ),
@@ -160,7 +160,7 @@ class _DueRecurringCard extends ConsumerWidget {
                   children: [
                     Text(
                       title,
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
                         color: AppColors.secondary,
@@ -169,7 +169,7 @@ class _DueRecurringCard extends ConsumerWidget {
                     const SizedBox(height: 2),
                     Text(
                       CurrencyFormatter.format(recurring.amount),
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
                         color: isIncome ? AppColors.income : AppColors.expense,
@@ -214,7 +214,7 @@ class _DueRecurringCard extends ConsumerWidget {
                 ),
                 child: Text(
                   'Lewati',
-                  style: GoogleFonts.manrope(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -226,7 +226,7 @@ class _DueRecurringCard extends ConsumerWidget {
                 icon: const Icon(Icons.check_circle_outline_rounded, size: 16),
                 label: Text(
                   'Catat Sekarang',
-                  style: GoogleFonts.manrope(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
