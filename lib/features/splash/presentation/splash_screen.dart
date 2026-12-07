@@ -79,9 +79,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: [
-              Color(0xFF5D5CFF), // Brand Primary Purple
-              Color(0xFF4338CA), // Deep Indigo
-              Color(0xFF2E1065), // Midnight Purple
+              AppColors.heroGradientStart,
+              AppColors.heroGradientEnd,
             ],
           ),
         ),
@@ -98,22 +97,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                   scale: _scaleAnimation,
                   child: Column(
                     children: [
-                      // Glowing Logo Container
+                      // Logo Container
                       Container(
                         width: 108,
                         height: 108,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(28),
+                          borderRadius: BorderRadius.circular(24),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withAlpha(60),
-                              blurRadius: 28,
-                              offset: const Offset(0, 10),
-                            ),
-                            BoxShadow(
-                              color: const Color(0xFF10B981).withAlpha(40),
-                              blurRadius: 36,
-                              spreadRadius: 4,
+                              color: Colors.black.withAlpha(45),
+                              blurRadius: 20,
+                              offset: const Offset(0, 8),
                             ),
                           ],
                         ),
@@ -140,7 +134,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                       // App Name
                       Text(
                         'Catat Uang',
-                        style: GoogleFonts.manrope(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 32,
                           fontWeight: FontWeight.w900,
                           color: Colors.white,
@@ -152,7 +146,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                       // Tagline
                       Text(
                         'Kelola Arus Kas Cerdas & Offline',
-                        style: GoogleFonts.hankenGrotesk(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
                           color: Colors.white.withAlpha(200),
@@ -193,7 +187,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
                         const SizedBox(width: 6),
                         Text(
                           '100% Offline-First & Aman',
-                          style: GoogleFonts.hankenGrotesk(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: Colors.white.withAlpha(220),

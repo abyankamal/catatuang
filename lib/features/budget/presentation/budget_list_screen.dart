@@ -154,7 +154,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
       appBar: AppBar(
         title: Text(
           'Anggaran Bulanan',
-          style: GoogleFonts.manrope(
+          style: GoogleFonts.plusJakartaSans(
             fontWeight: FontWeight.bold,
             color: AppColors.secondary,
           ),
@@ -197,7 +197,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                       const SizedBox(width: 10),
                       Text(
                         monthLabel,
-                        style: GoogleFonts.manrope(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                           color: AppColors.secondary,
@@ -227,7 +227,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                         children: [
                           Text(
                             'Kategori Terdaftar (${summary.items.length})',
-                            style: GoogleFonts.manrope(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                               color: AppColors.secondary,
@@ -291,7 +291,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
         icon: const Icon(Icons.add_rounded),
         label: Text(
           'Atur Anggaran',
-          style: GoogleFonts.manrope(fontWeight: FontWeight.bold),
+          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
         ),
       ),
     );
@@ -340,7 +340,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
               Expanded(
                 child: Text(
                   'Total Anggaran Bulan Ini',
-                  style: GoogleFonts.manrope(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: Colors.grey.shade600,
@@ -357,7 +357,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                 ),
                 child: Text(
                   statusText,
-                  style: GoogleFonts.manrope(
+                  style: GoogleFonts.plusJakartaSans(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
                     color: statusColor,
@@ -369,7 +369,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
           const SizedBox(height: 8),
           Text(
             CurrencyFormatter.format(summary.totalBudgetLimit),
-            style: GoogleFonts.manrope(
+            style: GoogleFonts.plusJakartaSans(
               fontSize: 24,
               fontWeight: FontWeight.w900,
               color: AppColors.secondary,
@@ -404,7 +404,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                     children: [
                       Text(
                         'Total Terpakai (${summary.totalPercentage.toStringAsFixed(1)}%)',
-                        style: GoogleFonts.hankenGrotesk(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 11,
                           color: Colors.grey.shade600,
                         ),
@@ -412,7 +412,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                       const SizedBox(height: 4),
                       Text(
                         CurrencyFormatter.format(summary.totalBudgetSpent),
-                        style: GoogleFonts.manrope(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: Colors.black87,
@@ -435,7 +435,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                     children: [
                       Text(
                         'Sisa Anggaran',
-                        style: GoogleFonts.hankenGrotesk(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 11,
                           color: statusColor,
                           fontWeight: FontWeight.w600,
@@ -444,7 +444,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
                       const SizedBox(height: 4),
                       Text(
                         CurrencyFormatter.format(summary.totalBudgetRemaining),
-                        style: GoogleFonts.manrope(
+                        style: GoogleFonts.plusJakartaSans(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: statusColor,
@@ -482,7 +482,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
             const SizedBox(height: 20),
             Text(
               'Belum Ada Anggaran',
-              style: GoogleFonts.manrope(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: AppColors.secondary,
@@ -492,7 +492,7 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
             Text(
               'Atur batas pengeluaran untuk setiap kategori agar keuanganmu tetap terkontrol.',
               textAlign: TextAlign.center,
-              style: GoogleFonts.hankenGrotesk(
+              style: GoogleFonts.plusJakartaSans(
                 fontSize: 13,
                 color: Colors.grey.shade600,
                 height: 1.4,

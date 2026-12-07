@@ -17,7 +17,7 @@ class CategoryController extends StateNotifier<AsyncValue<void>> {
     required String name,
     required String type,
     String icon = 'category',
-    int colorValue = 0xFF5D5CFF,
+    int colorValue = 0xFF0D6E52,
   }) async {
     state = const AsyncValue.loading();
     try {

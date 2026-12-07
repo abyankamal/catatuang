@@ -398,12 +398,12 @@ class _GlobalSearchScreenState extends ConsumerState<GlobalSearchScreen> {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: Color(item.category?.colorValue ?? 0xFF5D5CFF).withValues(alpha: 0.12),
+              color: Color(item.category?.colorValue ?? 0xFF0D6E52).withValues(alpha: 0.12),
               shape: BoxShape.circle,
             ),
             child: Icon(
               isTransfer ? Icons.swap_horiz_rounded : AppIconMapper.getCategoryIcon(item.category?.icon),
-              color: Color(item.category?.colorValue ?? 0xFF5D5CFF),
+              color: Color(item.category?.colorValue ?? 0xFF0D6E52),
               size: 20,
             ),
           ),

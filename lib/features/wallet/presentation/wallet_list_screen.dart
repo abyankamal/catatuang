@@ -20,19 +20,19 @@ class WalletListScreen extends ConsumerWidget {
       builder: (dialogContext) => AlertDialog(
         title: Text(
           'Hapus Dompet?',
-          style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
         ),
         content: Text(
           'Apakah Anda yakin ingin menghapus dompet "${wallet.name}"? '
           'Dompet akan disembunyikan namun riwayat transaksi lama akan tetap terjaga.',
-          style: GoogleFonts.outfit(),
+          style: GoogleFonts.plusJakartaSans(),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
             child: Text(
               'Batal',
-              style: GoogleFonts.outfit(color: Colors.grey.shade600),
+              style: GoogleFonts.plusJakartaSans(color: Colors.grey.shade600),
             ),
           ),
           ElevatedButton(
@@ -58,7 +58,7 @@ class WalletListScreen extends ConsumerWidget {
             ),
             child: Text(
               'Hapus',
-              style: GoogleFonts.outfit(color: Colors.white),
+              style: GoogleFonts.plusJakartaSans(color: Colors.white),
             ),
           ),
         ],
@@ -81,7 +81,7 @@ class WalletListScreen extends ConsumerWidget {
         ),
         title: Text(
           'Manajemen Dompet',
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.plusJakartaSans(
             color: AppColors.secondary,
             fontWeight: FontWeight.bold,
             fontSize: 20,
@@ -92,7 +92,7 @@ class WalletListScreen extends ConsumerWidget {
         skipLoadingOnReload: true,
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (err, stack) => Center(
-          child: Text('Terjadi kesalahan: $err', style: GoogleFonts.outfit()),
+          child: Text('Terjadi kesalahan: $err', style: GoogleFonts.plusJakartaSans()),
         ),
         data: (wallets) {
           if (wallets.isEmpty) {
@@ -108,7 +108,7 @@ class WalletListScreen extends ConsumerWidget {
                   const SizedBox(height: 16),
                   Text(
                     'Belum Ada Dompet',
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
                       color: AppColors.secondary,
@@ -117,7 +117,7 @@ class WalletListScreen extends ConsumerWidget {
                   const SizedBox(height: 8),
                   Text(
                     'Ketuk tombol di bawah untuk menambah dompet baru.',
-                    style: GoogleFonts.outfit(color: Colors.grey.shade600),
+                    style: GoogleFonts.plusJakartaSans(color: Colors.grey.shade600),
                   ),
                 ],
               ),
@@ -151,7 +151,7 @@ class WalletListScreen extends ConsumerWidget {
                   ),
                   title: Text(
                     wallet.name,
-                    style: GoogleFonts.outfit(
+                    style: GoogleFonts.plusJakartaSans(
                       fontWeight: FontWeight.bold,
                       fontSize: 16,
                       color: AppColors.secondary,
@@ -161,7 +161,7 @@ class WalletListScreen extends ConsumerWidget {
                     padding: const EdgeInsets.only(top: 4.0),
                     child: Text(
                       _formatCurrency(wallet.balance),
-                      style: GoogleFonts.outfit(
+                      style: GoogleFonts.plusJakartaSans(
                         fontWeight: FontWeight.w600,
                         color: wallet.balance < 0 ? AppColors.expense : AppColors.primary,
                       ),
@@ -196,7 +196,7 @@ class WalletListScreen extends ConsumerWidget {
         icon: const Icon(Icons.add, color: Colors.white),
         label: Text(
           'Tambah Dompet',
-          style: GoogleFonts.outfit(
+          style: GoogleFonts.plusJakartaSans(
             color: Colors.white,
             fontWeight: FontWeight.bold,
           ),

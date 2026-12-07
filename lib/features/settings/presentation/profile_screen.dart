@@ -108,7 +108,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                       children: [
                         Text(
                           'Pilih Tanggal Tutup Buku',
-                          style: GoogleFonts.manrope(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: AppColors.secondary,
@@ -117,7 +117,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         const SizedBox(height: 2),
                         Text(
                           'Transaksi pada atau sebelum tanggal ini akan dikunci.',
-                          style: GoogleFonts.hankenGrotesk(
+                          style: GoogleFonts.plusJakartaSans(
                             fontSize: 12,
                             color: Colors.grey.shade600,
                           ),
@@ -135,11 +135,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 leading: const Icon(Icons.calendar_month_rounded, color: AppColors.primary),
                 title: Text(
                   'Akhir Bulan Lalu',
-                  style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                  style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
                 ),
                 subtitle: Text(
                   DateFormatter.formatFullDate(lastDayOfPrevMonth),
-                  style: GoogleFonts.hankenGrotesk(color: Colors.grey.shade600),
+                  style: GoogleFonts.plusJakartaSans(color: Colors.grey.shade600),
                 ),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => Navigator.pop(context, 'last_month'),
@@ -149,11 +149,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 leading: const Icon(Icons.event_available_rounded, color: AppColors.secondary),
                 title: Text(
                   'Pilih Tanggal Kustom',
-                  style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                  style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
                 ),
                 subtitle: Text(
                   'Tentukan tanggal spesifik penutupan buku',
-                  style: GoogleFonts.hankenGrotesk(color: Colors.grey.shade600),
+                  style: GoogleFonts.plusJakartaSans(color: Colors.grey.shade600),
                 ),
                 trailing: const Icon(Icons.chevron_right_rounded),
                 onTap: () => Navigator.pop(context, 'custom'),
@@ -466,7 +466,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       appBar: AppBar(
         title: Text(
           'Profil & Pengaturan',
-          style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+          style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -510,7 +510,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   // Avatar Picker Options
                   Text(
                     'Pilih Ikon Profil',
-                    style: GoogleFonts.hankenGrotesk(
+                    style: GoogleFonts.plusJakartaSans(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: Colors.grey.shade600,
@@ -564,7 +564,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           children: [
                             Text(
                               'Nama Pengguna',
-                              style: GoogleFonts.manrope(
+                              style: GoogleFonts.plusJakartaSans(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
                                 color: AppColors.secondary,
@@ -615,7 +615,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                       )
                                     : Text(
                                         'Simpan Perubahan',
-                                        style: GoogleFonts.manrope(fontWeight: FontWeight.bold),
+                                        style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold),
                                       ),
                               ),
                             ),
@@ -666,7 +666,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                   children: [
                                     Text(
                                       'Tutup Buku (Kunci Periode)',
-                                      style: GoogleFonts.manrope(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: AppColors.secondary,
@@ -677,7 +677,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                       isLocked
                                           ? 'Terkunci s.d. ${DateFormatter.formatFullDate(lockedUntil)}'
                                           : 'Periode Bebas Edit (Tidak Terkunci)',
-                                      style: GoogleFonts.hankenGrotesk(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
                                         color: isLocked ? Colors.amber.shade900 : AppColors.income,
@@ -693,7 +693,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             isLocked
                                 ? 'Transaksi pada atau sebelum tanggal batas telah dikunci untuk melindungi laporan keuangan Anda dari perubahan atau penghapusan yang tidak disengaja.'
                                 : 'Kunci periode masa lalu untuk membekukan pembukuan keuangan dan mencegah perubahan data secara tidak sengaja.',
-                            style: GoogleFonts.hankenGrotesk(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 12,
                               color: Colors.grey.shade700,
                               height: 1.4,
@@ -709,7 +709,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     icon: const Icon(Icons.lock_open_rounded, size: 16, color: AppColors.secondary),
                                     label: Text(
                                       'Buka Kunci',
-                                      style: GoogleFonts.manrope(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 13,
                                         fontWeight: FontWeight.bold,
                                         color: AppColors.secondary,
@@ -731,7 +731,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     icon: const Icon(Icons.edit_calendar_rounded, size: 16, color: Colors.white),
                                     label: Text(
                                       'Ubah Tanggal',
-                                      style: GoogleFonts.manrope(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 13,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.white,
@@ -757,7 +757,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                 icon: const Icon(Icons.lock_outline_rounded, size: 18, color: Colors.white),
                                 label: Text(
                                   'Kunci Periode Sekarang',
-                                  style: GoogleFonts.manrope(
+                                  style: GoogleFonts.plusJakartaSans(
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
                                     color: Colors.white,
@@ -796,7 +796,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         children: [
                           Text(
                             'Pengaturan Lanjutan',
-                            style: GoogleFonts.manrope(
+                            style: GoogleFonts.plusJakartaSans(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                               color: AppColors.secondary,
@@ -815,9 +815,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             title: Text(
                               'Manajemen Dompet',
-                              style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
                             ),
-                            subtitle: Text('Tambah, edit, atau hapus dompet', style: GoogleFonts.hankenGrotesk()),
+                            subtitle: Text('Tambah, edit, atau hapus dompet', style: GoogleFonts.plusJakartaSans()),
                             trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.secondary),
                             onTap: () => context.push('/wallets'),
                           ),
@@ -834,9 +834,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             title: Text(
                               'Manajemen Kategori',
-                              style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
                             ),
-                            subtitle: Text('Kelola kategori pemasukan & pengeluaran', style: GoogleFonts.hankenGrotesk()),
+                            subtitle: Text('Kelola kategori pemasukan & pengeluaran', style: GoogleFonts.plusJakartaSans()),
                             trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.secondary),
                             onTap: () => context.push('/categories'),
                           ),
@@ -853,9 +853,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             title: Text(
                               'Utang & Piutang',
-                              style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
                             ),
-                            subtitle: Text('Kelola catatan pinjaman & hak tagih', style: GoogleFonts.hankenGrotesk()),
+                            subtitle: Text('Kelola catatan pinjaman & hak tagih', style: GoogleFonts.plusJakartaSans()),
                             trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.secondary),
                             onTap: () => context.push('/debts'),
                           ),
@@ -872,9 +872,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             title: Text(
                               'Anggaran Bulanan',
-                              style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
                             ),
-                            subtitle: Text('Batas pengeluaran per kategori', style: GoogleFonts.hankenGrotesk()),
+                            subtitle: Text('Batas pengeluaran per kategori', style: GoogleFonts.plusJakartaSans()),
                             trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.secondary),
                             onTap: () => context.push('/budgets'),
                           ),
@@ -891,9 +891,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             title: Text(
                               'Buku Kontak',
-                              style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
                             ),
-                            subtitle: Text('Kelola daftar relasi & pihak peminjam', style: GoogleFonts.hankenGrotesk()),
+                            subtitle: Text('Kelola daftar relasi & pihak peminjam', style: GoogleFonts.plusJakartaSans()),
                             trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.secondary),
                             onTap: () => context.push('/contacts'),
                           ),
@@ -910,9 +910,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             title: Text(
                               'Transaksi Terjadwal',
-                              style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
                             ),
-                            subtitle: Text('Kelola jadwal pembayaran & tagihan rutin', style: GoogleFonts.hankenGrotesk()),
+                            subtitle: Text('Kelola jadwal pembayaran & tagihan rutin', style: GoogleFonts.plusJakartaSans()),
                             trailing: const Icon(Icons.chevron_right_rounded, color: AppColors.secondary),
                             onTap: () => context.push('/recurring-transactions'),
                           ),
@@ -930,11 +930,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             title: Text(
                               'Privasi Layar (Blur)',
-                              style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
                             ),
                             subtitle: Text(
                               'Samarkan tampilan saat membuka recent apps',
-                              style: GoogleFonts.hankenGrotesk(),
+                              style: GoogleFonts.plusJakartaSans(),
                             ),
                             value: settings?.isPrivacyScreenEnabled ?? true,
                             onChanged: (val) {
@@ -955,11 +955,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             title: Text(
                               'Pengingat Utang & Piutang',
-                              style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
                             ),
                             subtitle: Text(
                               'Peringatan otomatis jatuh tempo tagihan & pinjaman',
-                              style: GoogleFonts.hankenGrotesk(),
+                              style: GoogleFonts.plusJakartaSans(),
                             ),
                             value: settings?.isDebtReminderEnabled ?? true,
                             onChanged: (val) {
@@ -980,13 +980,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             title: Text(
                               'Kunci Aplikasi (PIN 6-Digit)',
-                              style: GoogleFonts.manrope(fontWeight: FontWeight.bold, color: AppColors.secondary),
+                              style: GoogleFonts.plusJakartaSans(fontWeight: FontWeight.bold, color: AppColors.secondary),
                             ),
                             subtitle: Text(
                               settings?.isPinEnabled == true
                                   ? 'Aplikasi terkunci dengan keamanan PIN'
                                   : 'Amankan aplikasi dengan PIN 6-digit',
-                              style: GoogleFonts.hankenGrotesk(),
+                              style: GoogleFonts.plusJakartaSans(),
                             ),
                             value: settings?.isPinEnabled ?? false,
                             onChanged: (val) {
@@ -1042,7 +1042,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                               contentPadding: const EdgeInsets.only(left: 56),
                               title: Text(
                                 'Ubah PIN 6-Digit',
-                                style: GoogleFonts.manrope(
+                                style: GoogleFonts.plusJakartaSans(
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.primary,
                                   fontSize: 14,
@@ -1108,7 +1108,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                   children: [
                                     Text(
                                       'Cadangan & Pemulihan Data',
-                                      style: GoogleFonts.manrope(
+                                      style: GoogleFonts.plusJakartaSans(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: AppColors.secondary,
@@ -1116,7 +1116,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                     ),
                                     Text(
                                       'Simpan atau pulihkan file database offline (.isar)',
-                                      style: GoogleFonts.hankenGrotesk(fontSize: 12, color: Colors.grey.shade600),
+                                      style: GoogleFonts.plusJakartaSans(fontSize: 12, color: Colors.grey.shade600),
                                     ),
                                   ],
                                 ),

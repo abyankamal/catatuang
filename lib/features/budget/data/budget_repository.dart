@@ -309,7 +309,7 @@ class BudgetRepository {
           budget: budget,
           categoryName: cat?.name ?? 'Tanpa Kategori',
           categoryIcon: cat?.icon ?? 'category',
-          categoryColor: cat?.colorValue ?? 0xFF5D5CFF,
+          categoryColor: cat?.colorValue ?? 0xFF0D6E52,
           spentAmount: itemDto.spent,
           limitAmount: itemDto.limit,
           remainingAmount: itemDto.remaining,
@@ -373,7 +373,7 @@ class BudgetRepository {
       final cat = catMap[budget.categorySyncId];
       final catName = cat?.name ?? 'Tanpa Kategori';
       final catIcon = cat?.icon ?? 'category';
-      final catColor = cat?.colorValue ?? 0xFF5D5CFF;
+      final catColor = cat?.colorValue ?? 0xFF0D6E52;
 
       items.add(
         CategoryBudgetUsage(

@@ -299,7 +299,7 @@ class ReportRepository {
         final catInfo = categoryMap[catId];
         final name = catInfo?['name'] as String? ?? 'Tanpa Kategori';
         final icon = catInfo?['icon'] as String? ?? 'help_outline';
-        final color = catInfo?['color'] as int? ?? 0xFF5D5CFF;
+        final color = catInfo?['color'] as int? ?? 0xFF0D6E52;
         final percentage = total > 0 ? (amount / total) * 100 : 0.0;
 
         list.add(

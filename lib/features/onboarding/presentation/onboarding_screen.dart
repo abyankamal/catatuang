@@ -178,7 +178,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               Text(
                 'Selamat Datang di CatatUang!',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.manrope(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: AppColors.secondary,
@@ -188,7 +188,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               Text(
                 'Aplikasi pencatat keuangan offline-first yang rapi, aman, dan menjaga privasi Anda.',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.hankenGrotesk(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
                   color: Colors.grey.shade600,
                   height: 1.4,
@@ -221,7 +221,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
               Text(
                 'Pilih Ikon Avatar Anda',
-                style: GoogleFonts.hankenGrotesk(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: Colors.grey.shade600,
@@ -268,7 +268,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   children: [
                     Text(
                       'Nama Panggilan Anda',
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                         color: AppColors.secondary,
@@ -335,7 +335,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               Text(
                 'Buat Dompet Pertama Anda',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.manrope(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: AppColors.secondary,
@@ -345,7 +345,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               Text(
                 'Dompet digunakan untuk menyimpan saldo tunai, rekening bank, atau e-wallet Anda.',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.hankenGrotesk(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
                   color: Colors.grey.shade600,
                   height: 1.4,
@@ -360,7 +360,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   children: [
                     Text(
                       'Nama Dompet',
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                         color: AppColors.secondary,
@@ -394,7 +394,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
                     Text(
                       'Saldo Awal (Opsional)',
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                         color: AppColors.secondary,
@@ -407,7 +407,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       decoration: InputDecoration(
                         hintText: '0',
                         prefixText: 'Rp ',
-                        prefixStyle: GoogleFonts.manrope(
+                        prefixStyle: GoogleFonts.plusJakartaSans(
                           fontWeight: FontWeight.bold,
                           color: AppColors.secondary,
                         ),
@@ -427,7 +427,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     const SizedBox(height: 12),
                     Text(
                       '* Anda selalu dapat menambahkan atau mengedit dompet lain nanti di menu pengaturan.',
-                      style: GoogleFonts.hankenGrotesk(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 12,
                         color: Colors.grey.shade600,
                         fontStyle: FontStyle.italic,
@@ -470,7 +470,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               Text(
                 'Kategori Transaksi',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.manrope(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: AppColors.secondary,
@@ -480,7 +480,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               Text(
                 'Kami telah menyiapkan kategori bawaan. Anda dapat memilih yang sesuai dengan kebutuhan Anda.',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.hankenGrotesk(
+                style: GoogleFonts.plusJakartaSans(
                   fontSize: 14,
                   color: Colors.grey.shade600,
                   height: 1.4,
@@ -494,7 +494,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   Expanded(
                     child: Text(
                       'Pilih Kategori Aktif (${state.selectedCategorySyncIds.length}/${state.categories.length})',
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                         color: AppColors.secondary,
@@ -533,7 +533,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       showCheckmark: true,
                       checkmarkColor: Colors.white,
                       label: Text(cat.name),
-                      labelStyle: GoogleFonts.hankenGrotesk(
+                      labelStyle: GoogleFonts.plusJakartaSans(
                         fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                         color: isSelected ? Colors.white : AppColors.secondary,
                       ),
@@ -584,7 +584,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               ),
               child: Text(
                 'Kembali',
-                style: GoogleFonts.manrope(
+                style: GoogleFonts.plusJakartaSans(
                   fontWeight: FontWeight.bold,
                   color: AppColors.secondary,
                 ),
@@ -619,7 +619,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     )
                   : Text(
                       isLastStep ? 'Mulai Sekarang' : 'Lanjut',
-                      style: GoogleFonts.manrope(
+                      style: GoogleFonts.plusJakartaSans(
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
                       ),

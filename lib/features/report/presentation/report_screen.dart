@@ -27,7 +27,7 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
   static const List<String> _monthsIndonesian = MonthYearPickerSheet.monthsIndonesian;
 
   static const List<Color> _chartColors = [
-    Color(0xFF5D5CFF), // Brand Primary
+    AppColors.primary, // Brand Primary
     Color(0xFF10B981), // Green
     Color(0xFFF59E0B), // Amber
     Color(0xFFEC4899), // Pink

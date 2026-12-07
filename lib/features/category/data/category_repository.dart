@@ -38,7 +38,7 @@ class CategoryRepository {
     required String name,
     required String type, // 'INCOME' or 'EXPENSE'
     String icon = 'category',
-    int colorValue = 0xFF5D5CFF,
+    int colorValue = 0xFF0D6E52,
   }) async {
     final trimmedName = name.trim();
     if (trimmedName.isEmpty) {
